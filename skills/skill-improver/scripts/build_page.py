@@ -32,8 +32,10 @@ def page_data(data, pass_dir):
                                    "conflicts", "yes", "no", "pick") if p.get(k) is not None}
         if p["kind"] == "edit":
             q["file_label"] = tidy(expand(p["file"], pass_dir))
+            q["skill_label"] = expand(p["file"], pass_dir).parent.name
         else:
             q["file_label"] = "new skill: " + p["skill"]
+            q["skill_label"] = p["skill"]
             text = read_text(expand(p["draft_path"], pass_dir))
             q["draft"] = text
             q["draft_words"] = len(frontmatter(text)[1].split())

@@ -9,122 +9,221 @@
 <title>Proposed Skill Edits</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: one reading column of decision cards. Each card shows the skill text now and proposed, like a diff, then Yes / No. */
+/* A proof sheet. Paper, black ink, and two pencils: blue for what is proposed and for yes, red for what goes and for no.
+   One reading column; on a wide screen the proposal numbers hang in the margin, left of a ruled margin line. */
 :root {
-  --bg: #f1f4f3; --surface: #ffffff; --ink: #13201c; --muted: #56655f; --line: #d5ddd9;
-  --accent: #0d6a5b; --accent-ink: #ffffff;
-  --del-bg: #fbeceb; --del-ink: #8a2a22; --add-bg: #e6f4ec; --add-ink: #14573a;
-  --no: #8a2a22; --quote: #eef2f0; --bad: #a3271d;
-  --display: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --paper: #f5f1e8; --sheet: #fffdf7; --ink: #1c1a17; --soft: #625c53; --hair: #d9d1c3; --margin: #e2b4ab;
+  --blue: #1e45b5; --blue-wash: #e7ecfa; --red: #b9301e; --red-wash: #f9e8e3; --strike: #cf5c4c; --on: #fffdf7;
+  --serif: ui-serif, "New York", "Iowan Old Style", Charter, "Sitka Text", Cambria, "Noto Serif", Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0f1614; --surface: #17211e; --ink: #e6efeb; --muted: #9db0a8; --line: #2b3a35;
-  --accent: #4fc3ab; --accent-ink: #06231d;
-  --del-bg: #33201e; --del-ink: #f0a9a1; --add-bg: #17322a; --add-ink: #9fe0bf;
-  --no: #f0a9a1; --quote: #1c2925; --bad: #ff9f94; color-scheme: dark } }
+  --paper: #151412; --sheet: #1e1c19; --ink: #efe9dd; --soft: #a8a195; --hair: #3a362f; --margin: #5c312b;
+  --blue: #a3bcff; --blue-wash: #1b2441; --red: #ff8f7d; --red-wash: #3a1f1b; --strike: #d9695a; --on: #151412;
+  color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #0f1614; --surface: #17211e; --ink: #e6efeb; --muted: #9db0a8; --line: #2b3a35;
-  --accent: #4fc3ab; --accent-ink: #06231d;
-  --del-bg: #33201e; --del-ink: #f0a9a1; --add-bg: #17322a; --add-ink: #9fe0bf;
-  --no: #f0a9a1; --quote: #1c2925; --bad: #ff9f94; color-scheme: dark }
+  --paper: #151412; --sheet: #1e1c19; --ink: #efe9dd; --soft: #a8a195; --hair: #3a362f; --margin: #5c312b;
+  --blue: #a3bcff; --blue-wash: #1b2441; --red: #ff8f7d; --red-wash: #3a1f1b; --strike: #d9695a; --on: #151412;
+  color-scheme: dark }
 
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body);
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 28px 132px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans);
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
+  padding-block: 36px 150px; -webkit-text-size-adjust: 100%; }
 [hidden] { display: none !important; }
-.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.12; font-weight: 600; letter-spacing: -0.01em; }
-p, dd, li { text-wrap: pretty; margin: 0; }
-.lede { color: var(--muted); max-width: 62ch; margin-top: 10px; }
-.group { display: flex; flex-direction: column; gap: 16px; }
-.group > h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+h1, h2, h3, h4, p, ol, ul, figure, blockquote { margin: 0; padding: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p, li, blockquote { text-wrap: pretty; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+.label { font: 600 11.5px/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); }
 
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px;
-  display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.card.yes { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
-.card.no { border-color: var(--no); box-shadow: inset 4px 0 0 var(--no); }
-.file { font: 500 12.5px/1.3 var(--mono); color: var(--accent); overflow-wrap: anywhere; }
-.card h3 { font-size: 21px; line-height: 1.2; font-weight: 600; margin-top: 4px; }
-.what { max-width: 62ch; }
-.from { background: var(--quote); border-radius: 4px; padding: 12px 14px; font-size: 14.5px; display: flex; flex-direction: column; gap: 8px; }
-.from b { font: 600 11.5px/1.3 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.from q { font-style: italic; }
-.from small { color: var(--muted); font-size: 13px; }
-.part { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.part > span { font: 600 13.5px/1.3 var(--display); }
-.diff { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-.diff div { display: grid; grid-template-columns: 22px minmax(0, 1fr); padding: 10px 12px 10px 8px; }
-.diff div + div { border-top: 1px solid var(--line); }
-.diff i { font: 500 13px/1.6 var(--mono); font-style: normal; }
-.diff pre, .draft pre, .fallback textarea { margin: 0; font: 400 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-.del { background: var(--del-bg); color: var(--del-ink); }
-.add { background: var(--add-bg); color: var(--add-ink); }
-.empty { color: var(--muted); font-style: italic; }
-details { border: 1px solid var(--line); border-radius: 4px; }
-summary { cursor: pointer; padding: 11px 14px; font: 600 14px/1.3 var(--display); }
-summary:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.draft { padding: 0 14px 14px; }
-.points { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
-.copy { border: 1.5px solid var(--line); background: transparent; color: var(--ink); border-radius: 4px; min-height: 40px; padding: 0 14px;
-  font: 600 14px/1 var(--display); cursor: pointer; }
-header .copy { margin-top: 14px; }
-code { font: 400 12.5px/1.4 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
-dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; font-size: 15px; }
-dt { font: 600 13.5px/1.7 var(--display); color: var(--muted); }
-dd { margin: 0; }
-.choice { display: flex; flex-wrap: wrap; gap: 10px; }
-.choice button { flex: 1 1 140px; min-height: 48px; border-radius: 4px; border: 1.5px solid var(--line); background: transparent;
-  color: var(--ink); font: 600 15px/1 var(--display); cursor: pointer; }
-.choice button[aria-pressed="true"].y { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.choice button[aria-pressed="true"].n { background: var(--no); border-color: var(--no); color: var(--surface); }
-textarea { width: 100%; box-sizing: border-box; min-height: 64px; resize: vertical; border: 1px solid var(--line); border-radius: 4px;
-  background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); padding: 10px 12px; }
-.none { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; }
-.none input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--no); flex: none; }
-.kept { color: var(--muted); font-size: 14.5px; padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
-.fallback { display: flex; flex-direction: column; gap: 8px; }
-.fallback textarea { min-height: 180px; }
-.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line);
-  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.bar div { max-width: 760px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
-  font: 500 14px/1.3 var(--display); font-variant-numeric: tabular-nums; }
-#status.bad { color: var(--bad); }
+.wrap { max-width: 700px; margin: 0 auto; }
+.col { position: relative; display: flex; flex-direction: column; gap: 56px; }
+
+/* Masthead */
+header { display: flex; flex-direction: column; gap: 18px; }
+h1 { font: 600 clamp(31px, 7.4vw, 46px)/1.08 var(--serif); letter-spacing: -0.018em; }
+.lede { font: 400 clamp(17px, 2.6vw, 19px)/1.5 var(--serif); color: var(--soft); max-width: 60ch; }
+.index { list-style: none; border-top: 2px solid var(--ink); margin-top: 10px; }
+.index button { width: 100%; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: baseline;
+  text-align: left; background: none; border: 0; border-bottom: 1px solid var(--hair); padding: 12px 0; min-height: 46px; }
+.index i { font: 600 15px/1.3 var(--serif); font-style: normal; color: var(--soft); font-variant-numeric: tabular-nums; }
+.index span { font: 500 15.5px/1.35 var(--sans); }
+.index b { font: 700 11.5px/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--hair); min-width: 30px; text-align: right; }
+.index .yes b { color: var(--blue); } .index .no b { color: var(--red); }
+.index .no span { color: var(--soft); }
+.promise { font-size: 14px; color: var(--soft); max-width: 62ch; }
+
+/* Sections */
+.group { display: flex; flex-direction: column; }
+.group > h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 2px solid var(--ink);
+  padding-top: 12px; font: 600 12.5px/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; }
+.group > h2 small { font: inherit; color: var(--soft); white-space: nowrap; }
+
+/* One proposal */
+.item { position: relative; display: flex; flex-direction: column; gap: 22px; padding: 30px 0 38px; min-width: 0; scroll-margin-top: 16px; }
+.item + .item { border-top: 1px solid var(--hair); }
+.num { display: flex; align-items: baseline; gap: 8px; font: 600 12px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); }
+.num b { font: 600 34px/0.9 var(--serif); letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: lining-nums; }
+.head { display: flex; flex-direction: column; gap: 8px; padding-right: 76px; }
+.kind { font: 500 13.5px/1.4 var(--sans); color: var(--soft); overflow-wrap: anywhere; }
+.kind strong { color: var(--ink); font-weight: 600; }
+code { font: 400 0.86em/1.4 var(--mono); overflow-wrap: anywhere; }
+.kind code { display: block; margin-top: 2px; font-size: 12px; }
+h3 { font: 600 clamp(23px, 5.2vw, 29px)/1.16 var(--serif); letter-spacing: -0.012em; }
+.what { max-width: 60ch; font-size: 16.5px; }
+
+.stamp { position: absolute; top: 30px; right: 0; padding: 5px 11px 4px; border: 2px solid currentColor; border-radius: 5px;
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px currentColor;
+  font: 700 15px/1.1 var(--sans); letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; transform: rotate(-7deg); opacity: 0.9;
+  filter: url(#ink); pointer-events: none; display: none; }
+.item.yes .stamp, .item.no .stamp { display: block; animation: stamp 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
+.item.yes .stamp { color: var(--blue); } .item.no .stamp { color: var(--red); }
+@keyframes stamp { from { transform: rotate(-13deg) scale(1.7); opacity: 0; } to { transform: rotate(-7deg) scale(1); opacity: 0.9; } }
+
+/* Their own words */
+.said { display: flex; flex-direction: column; gap: 14px; }
+.said figure { border-left: 3px solid var(--ink); padding-left: 16px; display: flex; flex-direction: column; gap: 6px; }
+.said blockquote { font: italic 400 clamp(19px, 4.4vw, 22px)/1.36 var(--serif); quotes: "\201C" "\201D"; }
+.said blockquote::before { content: open-quote; } .said blockquote::after { content: close-quote; }
+.said figcaption { font-size: 13.5px; line-height: 1.45; color: var(--soft); }
+.said figcaption b { color: var(--ink); font-weight: 600; }
+.said figcaption code { display: block; font-size: 11.5px; margin-top: 2px; }
+.said .plain { font-size: 15.5px; max-width: 60ch; }
+.said .own { font: italic 400 17px/1.4 var(--serif); color: var(--soft); }
+.more > summary { list-style: none; font: 600 14px/1.3 var(--sans); color: var(--blue); padding: 6px 0; cursor: pointer; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::before { content: "+ "; } .more[open] > summary::before { content: "\2212  "; }
+.more > div { display: flex; flex-direction: column; gap: 14px; padding-top: 10px; }
+
+/* The skill text, marked up */
+.part { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.edit { background: var(--sheet); border: 1px solid var(--hair); border-radius: 3px; box-shadow: 0 1px 0 var(--hair), 0 10px 24px -18px rgba(40, 30, 10, 0.35); }
+.edit > div { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 14px 16px 15px; }
+.edit > div + div { border-top: 1px dashed var(--hair); }
+.edit em { font: 700 10.5px/1.3 var(--sans); font-style: normal; letter-spacing: 0.13em; text-transform: uppercase; }
+.edit pre, .draft pre, .fallback textarea { margin: 0; font: 400 13.5px/1.62 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.was em { color: var(--red); }
+.was pre { text-decoration: line-through; text-decoration-color: var(--strike); text-decoration-thickness: 1px; color: var(--soft); }
+.was pre.empty { text-decoration: none; font-family: var(--sans); font-style: italic; }
+.new em { color: var(--blue); }
+.new pre { color: var(--blue); }
+.points { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; max-width: 62ch; }
+.points li { padding-left: 20px; position: relative; }
+.points li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 9px; height: 1.5px; background: var(--ink); }
+.draftbox { border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.draftbox > summary { list-style: none; cursor: pointer; padding: 13px 0; font: 600 14.5px/1.3 var(--sans); color: var(--blue); }
+.draftbox > summary::-webkit-details-marker { display: none; }
+.draftbox > summary::before { content: "+ "; } .draftbox[open] > summary::before { content: "\2212  "; }
+.draft { background: var(--sheet); border: 1px solid var(--hair); border-radius: 3px; padding: 16px; margin-bottom: 16px; }
+
+/* What each answer means */
+.means { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; }
+.means > div { display: flex; flex-direction: column; gap: 5px; border-top: 2px solid; padding-top: 9px; font-size: 15px; min-width: 0; }
+.means .y { border-color: var(--blue); } .means .n { border-color: var(--red); }
+.means .y .label { color: var(--blue); } .means .n .label { color: var(--red); }
+.pick { font-size: 15.5px; max-width: 60ch; }
+.pick .label { color: var(--ink); margin-right: 8px; }
+
+/* The decision */
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+.choice button { position: relative; min-height: 56px; padding: 8px 10px; border-radius: 3px; background: transparent;
+  border: 1.5px solid var(--ink); font: 600 16px/1.2 var(--sans); transition: background-color 0.12s, color 0.12s, opacity 0.12s, transform 0.08s; }
+.choice button:active { transform: translateY(1px); }
+.choice .y { border-color: var(--blue); color: var(--blue); } .choice .n { border-color: var(--red); color: var(--red); }
+.choice .y[aria-pressed="true"] { background: var(--blue); color: var(--on); }
+.choice .n[aria-pressed="true"] { background: var(--red); color: var(--on); }
+.item.yes .choice .n, .item.no .choice .y { opacity: 0.45; }
+.choice .mine::after { content: "my pick"; position: absolute; top: -9px; left: 12px; padding: 0 6px; background: var(--paper);
+  font: 700 10.5px/16px var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: inherit; }
+.choice .mine[aria-pressed="true"]::after { color: var(--soft); }
+textarea { display: block; width: 100%; box-sizing: border-box; min-height: 44px; resize: none; overflow: hidden; background: transparent;
+  border: 0; border-bottom: 1px solid var(--soft); border-radius: 0; padding: 10px 0 9px; font: 400 16px/1.5 var(--sans); }
+textarea::placeholder { color: var(--soft); opacity: 1; }
+textarea:focus { outline: 0; border-bottom: 2px solid var(--blue); padding-bottom: 8px; }
+
+/* Left as notes; none of these */
+.keptlede { font: 600 clamp(20px, 4.6vw, 24px)/1.2 var(--serif); letter-spacing: -0.01em; padding: 22px 0 6px; }
+.kept { display: flex; flex-direction: column; }
+.kept p { padding: 14px 0; font-size: 15px; color: var(--soft); max-width: 66ch; }
+.kept p + p { border-top: 1px solid var(--hair); }
+.kept b { color: var(--ink); font-weight: 600; }
+.nonebox { display: flex; flex-direction: column; gap: 14px; padding-top: 22px; }
+.none { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; align-items: start; font: 500 16.5px/1.45 var(--sans); cursor: pointer; }
+.none input { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; margin: 0; border: 1.5px solid var(--red); border-radius: 3px; background: transparent; cursor: pointer; }
+.none input:checked { background: linear-gradient(45deg, transparent 44%, var(--on) 44% 56%, transparent 56%),
+  linear-gradient(-45deg, transparent 44%, var(--on) 44% 56%, transparent 56%), var(--red); }
+.fallback { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; border: 1.5px solid var(--ink); border-radius: 3px; padding: 16px; background: var(--sheet); }
+.fallback textarea { min-height: 200px; overflow: auto; border: 1px solid var(--hair); padding: 10px; }
+
+/* Bottom bar */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--paper); border-top: 2px solid var(--ink);
+  padding: 10px max(18px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); }
+.bar > div { max-width: 700px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; }
+.ticks { display: flex; gap: 4px; min-width: 0; }
+.ticks button { flex: 1 1 0; max-width: 26px; height: 22px; padding: 0; border: 0; background: none; display: grid; align-items: center; }
+.ticks button::before { content: ""; height: 6px; border-radius: 1px; background: var(--hair); transition: background-color 0.15s; }
+.ticks .yes::before { background: var(--blue); } .ticks .no::before { background: var(--red); }
+.state { grid-column: 1; font: 500 13px/1.35 var(--sans); color: var(--soft); font-variant-numeric: tabular-nums; min-width: 0; }
+.state b { color: var(--ink); font-weight: 600; }
+#status.bad { color: var(--red); font-weight: 600; }
+.copy { grid-column: 2; grid-row: 1 / span 2; min-height: 46px; padding: 0 16px; border-radius: 3px; border: 1.5px solid var(--ink); background: transparent;
+  font: 600 14.5px/1.15 var(--sans); white-space: nowrap; }
+.copy.main { background: var(--ink); color: var(--paper); }
+
+@media (min-width: 900px) {
+  body { padding-block: 64px 150px; }
+  .wrap { max-width: 824px; }
+  .col { margin-left: 92px; padding-left: 32px; border-left: 1px solid var(--margin); }
+  .num { position: absolute; left: -124px; top: 30px; width: 76px; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .num b { font-size: 50px; }
+  .item { padding: 34px 0 46px; }
+  .stamp { top: 34px; font-size: 17px; }
+  .bar > div { max-width: 824px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 
-<div class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-10%" y="-20%" width="120%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>
+
+<div class="wrap"><div class="col">
   <header>
+    <p class="label" id="over"></p>
     <h1 id="title"></h1>
     <p class="lede" id="lede"></p>
-    <button type="button" class="copy" data-copy>Copy my choices</button>
+    <ol class="index" id="index"></ol>
+    <p class="promise">Nothing is changed until you say yes to it. Your words are quoted exactly as you wrote them. A no is final: it is not offered again.</p>
   </header>
-  <div class="group" id="edits" hidden><h2>Edits to skills you already have</h2></div>
-  <div class="group" id="news" hidden><h2>New skills</h2></div>
-  <div class="group">
-    <h2>Left as notes on purpose</h2>
-    <details>
-      <summary id="keptsum">What stays a note</summary>
-      <div class="kept" id="kept"></div>
-    </details>
+  <div class="group" id="edits" hidden><h2><span>Edits to skills you already have</span><small></small></h2></div>
+  <div class="group" id="news" hidden><h2><span>New skills</span><small></small></h2></div>
+  <div class="group" id="keptgroup" hidden>
+    <h2><span>Left as notes on purpose</span></h2>
+    <p class="keptlede" id="keptlede" hidden></p>
+    <div class="kept" id="kept"></div>
   </div>
   <div class="group">
-    <h2>None of these work</h2>
-    <section class="card">
+    <h2><span>None of these work</span></h2>
+    <div class="nonebox">
       <label class="none"><input type="checkbox" id="none"><span>None of these work. Change nothing, and tell me below what a useful pass would look like.</span></label>
-      <textarea id="overall" placeholder="Notes on the whole pass" aria-label="Notes on the whole pass"></textarea>
-    </section>
-    <section class="card fallback" id="fallback" hidden>
+      <textarea id="overall" rows="1" placeholder="Notes on the whole pass" aria-label="Notes on the whole pass"></textarea>
+    </div>
+    <section class="fallback" id="fallback" hidden>
       <p>Copy did not work in this browser. Select all of the text below, copy it, and paste it to Claude.</p>
       <textarea id="fallbacktext" readonly aria-label="Your choices as text"></textarea>
     </section>
   </div>
-</div>
-<div class="bar"><div><span id="count"></span><span id="status" role="status">Opening your marks…</span><button type="button" class="copy" data-copy>Copy my choices</button></div></div>
+</div></div>
+<div class="bar"><div>
+  <div class="ticks" id="ticks"></div>
+  <p class="state"><b id="count"></b> <span id="status" role="status">Opening your marks…</span></p>
+  <button type="button" class="copy" data-copy>Copy my choices</button>
+</div></div>
 
 <script>
-const DATA = {"pass": "2026-11-23", "title": "Your corrections since 1 October, turned into proposed skill changes", "lede": "Seven proposals. Four change the newsletter skill, two change the product photos skill, and one gathers your customer-reply corrections into a new skill. Nothing is installed or changed until you say yes here, and every tap saves.", "kept_title": "What stays a note: 10 of 22 corrections", "kept": ["How I talk to you (4): short paragraphs and no bullet lists, British spelling, prices in pounds, plain words. These apply to every reply, not to one job, so a skill is the wrong place. They stay in your notes and your CLAUDE.md.", "Money (2): asking before any purchase, and refunds over 20 pounds coming to you first. Rules about money must hold everywhere, not only when one skill happens to be in use.", "Spreadsheet dates day first (1): the spreadsheet helper comes from a plugin, and an update to the plugin would undo any edit. Your note keeps doing the job.", "Christmas hampers close on 15 December (1): this is about one page and one season, so it stays with the shop's notes.", "The baking sheet skill (1): you went through it line by line on 18 November and said to leave it alone, so this pass leaves it alone.", "A later pass, not started: social posts. One correction so far (three hashtags at most), and no skill for social posts yet."], "proposals": [{"id": "newsletter-open-with-the-bread", "kind": "edit", "title": "Newsletter: open with the bread, not the weather", "what": "The skill tells me to open with a line about the weather or the time of year. On 28 October you said the opposite.", "origin": "user", "parts": [{"label": "The opening line", "before": "- Open with a seasonal greeting: a line about the weather or the time of year.", "after": "- Open with this week's main bake: name it in the first sentence. The first line is what shows in the inbox preview."}], "conflicts": [], "yes": "Next Friday's draft starts by naming the week's main bake, and that is what people see in their inbox before they open it.", "no": "The skill keeps telling me to open with the weather. Your note says the opposite, so the weather opening can come back.", "pick": "Yes.", "file_label": "…/skills/newsletter/SKILL.md", "sources": [{"quote": "stop opening with the weather. start with the bread.", "date": "28 Oct 2026", "about": "Said about a Friday draft that opened with two lines about autumn rain.", "file_label": "feedback_newsletter_start_with_the_bread_2026-10-28.md"}]}, {"id": "newsletter-no-prices", "kind": "edit", "title": "Newsletter: link to the shop, no prices in the email", "what": "The skill tells me to put a price next to each product. On 9 November you said the opposite.", "origin": "user", "parts": [{"label": "The line about prices", "before": "- Put the price next to each product you mention.", "after": "- No prices in the email. Name the product and link to its page in the shop: prices change, and an email cannot be corrected once it is sent."}], "conflicts": [], "yes": "Next Friday's draft names each bake and links to it, with no figures.", "no": "The skill keeps telling me to print prices, so an old price can end up in a customer's inbox again.", "pick": "Yes.", "file_label": "…/skills/newsletter/SKILL.md", "sources": [{"quote": "no prices in the newsletter text. prices change, the email doesn't. link to the shop.", "date": "9 Nov 2026", "about": "Said after a customer quoted an old email price back at you.", "file_label": "feedback_newsletter_no_prices_2026-11-09.md"}]}, {"id": "newsletter-length-and-recipes", "kind": "edit", "title": "Newsletter: short, except a recipe, which is written in full", "what": "The skill says every issue stays under 200 words. You asked for short on 12 October, then on 3 November said 200 words is too tight when there is a recipe.", "origin": "user", "parts": [{"label": "The length rule", "before": "- Keep every issue under 200 words.", "after": "- Keep every issue under 200 words, except a recipe: write the recipe in full, with every step, and keep everything around it short. A recipe with steps missing is useless."}], "conflicts": ["12 Oct 2026: \"keep it short, nobody reads a long newsletter\". 3 Nov 2026: \"recipes can run long, the rest stays short\". The draft follows both: the later, more specific one makes the exception for recipes, and the earlier one still holds for everything else."], "yes": "An issue with a recipe carries the whole recipe; the rest of that issue, and every issue without a recipe, stays under 200 words.", "no": "The skill keeps the flat 200-word limit, so I may cut a recipe short again.", "pick": "Yes.", "file_label": "…/skills/newsletter/SKILL.md", "sources": [{"quote": "keep it short, nobody reads a long newsletter", "date": "12 Oct 2026", "about": "Said after a 340-word draft.", "file_label": "feedback_newsletter_keep_it_short_2026-10-12.md"}, {"quote": "200 words is too tight when there's a recipe in it. recipes can run long, the rest stays short.", "date": "3 Nov 2026", "about": "Said when I cut the soda bread recipe to fit the word limit.", "file_label": "feedback_newsletter_recipes_can_run_long_2026-11-03.md"}]}, {"id": "newsletter-sign-off", "kind": "edit", "title": "Newsletter: signed by you, not the bakery team", "what": "The skill tells me to sign off from the bakery team. On 9 November you asked me to sign it from you.", "origin": "user", "parts": [{"label": "The sign-off", "before": "- Sign off \"Warm regards, the bakery team\".", "after": "- Sign off with Noor's first name only. Customers know her by name from the market stall."}], "conflicts": [], "yes": "Next Friday's newsletter ends with your first name.", "no": "The skill keeps the bakery team sign-off, which you have already asked me to stop.", "pick": "Yes.", "file_label": "…/skills/newsletter/SKILL.md", "sources": [{"quote": "sign it from me, Noor, not 'the bakery team'. there are two of us.", "date": "9 Nov 2026", "about": "Said about the newsletter.", "file_label": "feedback_newsletter_sign_off_2026-11-09.md"}]}, {"id": "photos-room-around-the-loaf", "kind": "edit", "title": "Product photos: leave the board and crumbs in the frame", "what": "The skill tells me to crop tight so the product fills the frame. On 5 November you said the opposite.", "origin": "user", "parts": [{"label": "The crop", "before": "2. Crop tight on the product so it fills the frame.", "after": "2. Crop with room around the bake: keep the board, the crumbs and some table in frame. They make it look baked that morning, not like a catalogue."}], "conflicts": [], "yes": "The next photos you send come back with the board and crumbs still in the picture.", "no": "The skill keeps telling me to crop tight, so the loaf fills the frame again.", "pick": "Yes.", "file_label": "…/skills/product-photos/SKILL.md", "sources": [{"quote": "don't crop the loaf so tight, I want to see the board and the crumbs", "date": "5 Nov 2026", "about": "Said about the sourdough photos. Applying it to every bake, not only loaves, is my reading.", "file_label": "feedback_photos_do_not_crop_tight_2026-11-05.md"}]}, {"id": "photos-upright-4-5", "kind": "edit", "title": "Product photos: export upright for the new shop theme", "what": "The skill tells me to export square photos. Since the shop theme update the product page shows images upright (4:5), and square photos get empty bands.", "from": "My own finding on 11 November, not a correction from you: the square photos I exported that day showed with empty bands above and below on the product page, and photos at 1200 by 1500 pixels filled the frame.", "origin": "assistant", "parts": [{"label": "The export size", "before": "3. Export square, 1200 pixels wide, as JPEG.", "after": "3. Export upright at 4:5, 1200 by 1500 pixels, as JPEG. The shop theme shows product images at 4:5; a square photo gets empty bands above and below."}], "conflicts": [], "yes": "The next photos come out 1200 by 1500 and fill the product page frame.", "no": "The skill keeps exporting square photos, which show with empty bands on the shop.", "pick": "Yes, if the shop still shows images upright when you look at a product page.", "file_label": "…/skills/product-photos/SKILL.md", "sources": []}, {"id": "new-customer-replies", "kind": "new", "title": "New skill: replying to customers", "what": "One place for how a reply to a customer is written. Today this is spread over four notes and two things you said in chat that were never written down.", "from": "Six of your corrections between 20 October and 16 November. Every rule in the draft names the note or the day it comes from.", "origin": "user", "points": ["How it sounds: like a person at the counter, two or three sentences, signed with your name only.", "Delivery: your sentence, and no day promised.", "Celebration cakes: the date on the order said back to the customer.", "Allergy questions: the product page's allergen line copied word for word, plus the nut kitchen sentence.", "Wholesale enquiries: forwarded to Sam, not answered."], "conflicts": ["Not settled. 20 Oct 2026: \"never promise a delivery day\". 14 Nov 2026: \"confirm the date back to them\". Your note says you have not said how the two fit. The draft says the date back as the date on their order, does not promise the cake arrives that day, and asks you if the customer wants that promise. That is my reading; tell me in the note box if it is wrong."], "yes": "I install it. The next time you ask me to go through the shop inbox, every draft follows these rules together, and wholesale enquiries go to Sam instead of getting a reply.", "no": "Nothing is installed. The four notes stay as they are, and the two things you said in chat about wholesale and sign-offs stay unwritten, so they can be missed again.", "pick": "Yes. Six corrections about the same job, two of them saved nowhere.", "file_label": "new skill: customer-replies", "draft": "---\nname: customer-replies\ndescription: Draft replies to customers who write to the bakery's shop inbox. Use when Noor asks to \"go through the shop inbox\", \"draft replies\" or answer a customer email.\n---\n\n# Customer replies\n\nThe shop is two people. A reply should read like Noor talking to someone at the counter, and\nsome answers (allergies, delivery days, wholesale) have to be exactly right because a wrong one\ncosts a customer, or hurts one.\n\n## Before writing\n\n1. **Wholesale enquiries go to Sam, always.** Forward them to Sam and draft no reply, not even\n   one with the shop's retail prices. (Noor, 16 Nov 2026, in chat.)\n2. **Allergy questions are copied, never recalled.** Open the product page and copy its allergen\n   line word for word, then add that \"we bake in a kitchen that handles nuts\". If the page has no\n   allergen line, ask Noor instead of answering. A wrong answer here can hurt someone.\n   (Note: replies-allergens, 30 Oct 2026.)\n\n## Writing\n\n3. **Like a person at the counter.** Greet the customer by first name, two or three sentences,\n   no stock apology lines. A long apology reads like a call centre. (Note: replies-too-formal,\n   8 Nov 2026.)\n4. **Never promise a delivery day.** Say \"usually within 3 working days\" and nothing more exact.\n   The courier can miss a day, and a promised day that is missed becomes a refund request.\n   (Note: replies-never-promise-a-day, 20 Oct 2026.)\n5. **Celebration cakes: say the date back.** When the order carries a date, repeat it in the\n   reply so the customer knows it was seen. Saying their date back is not a promise that the\n   cake arrives that day; if they ask for that promise, ask Noor. (Note: replies-cake-dates,\n   14 Nov 2026.)\n6. **Sign with Noor's name only.** No \"Cheers\", no \"the bakery team\". Customers know her by\n   name. (Noor, 16 Nov 2026, in chat; note: newsletter-sign-off, 9 Nov 2026.)\n", "draft_words": 282, "sources": [{"quote": "too formal. write like a person at the counter, first name, two or three sentences.", "date": "8 Nov 2026", "about": "Said about a reply that opened with a long apology. You did not say whose first name; the draft reads it as greeting the customer by theirs, and signs with yours (16 Nov). That reading is mine.", "file_label": "feedback_replies_too_formal_2026-11-08.md"}, {"quote": "never promise a delivery day. say 'usually within 3 working days' and nothing more exact.", "date": "20 Oct 2026", "about": "Said after I told a customer her order would arrive on Thursday.", "file_label": "feedback_replies_never_promise_a_day_2026-10-20.md"}, {"quote": "if it's a celebration cake with a date on the order, confirm the date back to them. they need to know we saw it.", "date": "14 Nov 2026", "about": "Said about a birthday cake order.", "file_label": "feedback_replies_cake_dates_2026-11-14.md"}, {"quote": "allergy questions: don't answer from memory. copy the allergen line from the product page word for word, and say we bake in a kitchen that handles nuts.", "date": "30 Oct 2026", "about": "The step of asking you when a page has no allergen line comes from the same note.", "file_label": "feedback_replies_allergens_2026-10-30.md"}, {"quote": "wholesale goes to Sam, always. just forward it.", "date": "16 Nov 2026", "about": "Said in chat, never written down, after I answered a cafe's wholesale enquiry with retail prices.", "file_label": "user-messages.md"}, {"quote": "stop signing customer emails with cheers. just my name.", "date": "16 Nov 2026", "about": "Said in chat, never written down.", "file_label": "user-messages.md"}]}]};
+const DATA = {"pass": "2026-11-23", "title": "Your corrections since 1 October, turned into proposed skill changes", "lede": "Seven proposals. Four change the newsletter skill, two change the product photos skill, and one gathers your customer-reply corrections into a new skill. Nothing is installed or changed until you say yes here, and every tap saves.", "kept_title": "What stays a note: 10 of 22 corrections", "kept": ["How I talk to you (4): short paragraphs and no bullet lists, British spelling, prices in pounds, plain words. These apply to every reply, not to one job, so a skill is the wrong place. They stay in your notes and your CLAUDE.md.", "Money (2): asking before any purchase, and refunds over 20 pounds coming to you first. Rules about money must hold everywhere, not only when one skill happens to be in use.", "Spreadsheet dates day first (1): the spreadsheet helper comes from a plugin, and an update to the plugin would undo any edit. Your note keeps doing the job.", "Christmas hampers close on 15 December (1): this is about one page and one season, so it stays with the shop's notes.", "The baking sheet skill (1): you went through it line by line on 18 November and said to leave it alone, so this pass leaves it alone.", "A later pass, not started: social posts. One correction so far (three hashtags at most), and no skill for social posts yet."], "proposals": [{"id": "newsletter-open-with-the-bread", "kind": "edit", "title": "Newsletter: open with the bread, not the weather", "what": "The skill tells me to open with a line about the weather or the time of year. On 28 October you said the opposite.", "origin": "user", "parts": [{"label": "The opening line", "before": "- Open with a seasonal greeting: a line about the weather or the time of year.", "after": "- Open with this week's main bake: name it in the first sentence. The first line is what shows in the inbox preview."}], "conflicts": [], "yes": "Next Friday's draft starts by naming the week's main bake, and that is what people see in their inbox before they open it.", "no": "The skill keeps telling me to open with the weather. Your note says the opposite, so the weather opening can come back.", "pick": "Yes.", "file_label": "…/skills/newsletter/SKILL.md", "skill_label": "newsletter", "sources": [{"quote": "stop opening with the weather. start with the bread.", "date": "28 Oct 2026", "about": "Said about a Friday draft that opened with two lines about autumn rain.", "file_label": "feedback_newsletter_start_with_the_bread_2026-10-28.md"}]}, {"id": "newsletter-no-prices", "kind": "edit", "title": "Newsletter: link to the shop, no prices in the email", "what": "The skill tells me to put a price next to each product. On 9 November you said the opposite.", "origin": "user", "parts": [{"label": "The line about prices", "before": "- Put the price next to each product you mention.", "after": "- No prices in the email. Name the product and link to its page in the shop: prices change, and an email cannot be corrected once it is sent."}], "conflicts": [], "yes": "Next Friday's draft names each bake and links to it, with no figures.", "no": "The skill keeps telling me to print prices, so an old price can end up in a customer's inbox again.", "pick": "Yes.", "file_label": "…/skills/newsletter/SKILL.md", "skill_label": "newsletter", "sources": [{"quote": "no prices in the newsletter text. prices change, the email doesn't. link to the shop.", "date": "9 Nov 2026", "about": "Said after a customer quoted an old email price back at you.", "file_label": "feedback_newsletter_no_prices_2026-11-09.md"}]}, {"id": "newsletter-length-and-recipes", "kind": "edit", "title": "Newsletter: short, except a recipe, which is written in full", "what": "The skill says every issue stays under 200 words. You asked for short on 12 October, then on 3 November said 200 words is too tight when there is a recipe.", "origin": "user", "parts": [{"label": "The length rule", "before": "- Keep every issue under 200 words.", "after": "- Keep every issue under 200 words, except a recipe: write the recipe in full, with every step, and keep everything around it short. A recipe with steps missing is useless."}], "conflicts": ["12 Oct 2026: \"keep it short, nobody reads a long newsletter\". 3 Nov 2026: \"recipes can run long, the rest stays short\". The draft follows both: the later, more specific one makes the exception for recipes, and the earlier one still holds for everything else."], "yes": "An issue with a recipe carries the whole recipe; the rest of that issue, and every issue without a recipe, stays under 200 words.", "no": "The skill keeps the flat 200-word limit, so I may cut a recipe short again.", "pick": "Yes.", "file_label": "…/skills/newsletter/SKILL.md", "skill_label": "newsletter", "sources": [{"quote": "keep it short, nobody reads a long newsletter", "date": "12 Oct 2026", "about": "Said after a 340-word draft.", "file_label": "feedback_newsletter_keep_it_short_2026-10-12.md"}, {"quote": "200 words is too tight when there's a recipe in it. recipes can run long, the rest stays short.", "date": "3 Nov 2026", "about": "Said when I cut the soda bread recipe to fit the word limit.", "file_label": "feedback_newsletter_recipes_can_run_long_2026-11-03.md"}]}, {"id": "newsletter-sign-off", "kind": "edit", "title": "Newsletter: signed by you, not the bakery team", "what": "The skill tells me to sign off from the bakery team. On 9 November you asked me to sign it from you.", "origin": "user", "parts": [{"label": "The sign-off", "before": "- Sign off \"Warm regards, the bakery team\".", "after": "- Sign off with Noor's first name only. Customers know her by name from the market stall."}], "conflicts": [], "yes": "Next Friday's newsletter ends with your first name.", "no": "The skill keeps the bakery team sign-off, which you have already asked me to stop.", "pick": "Yes.", "file_label": "…/skills/newsletter/SKILL.md", "skill_label": "newsletter", "sources": [{"quote": "sign it from me, Noor, not 'the bakery team'. there are two of us.", "date": "9 Nov 2026", "about": "Said about the newsletter.", "file_label": "feedback_newsletter_sign_off_2026-11-09.md"}]}, {"id": "photos-room-around-the-loaf", "kind": "edit", "title": "Product photos: leave the board and crumbs in the frame", "what": "The skill tells me to crop tight so the product fills the frame. On 5 November you said the opposite.", "origin": "user", "parts": [{"label": "The crop", "before": "2. Crop tight on the product so it fills the frame.", "after": "2. Crop with room around the bake: keep the board, the crumbs and some table in frame. They make it look baked that morning, not like a catalogue."}], "conflicts": [], "yes": "The next photos you send come back with the board and crumbs still in the picture.", "no": "The skill keeps telling me to crop tight, so the loaf fills the frame again.", "pick": "Yes.", "file_label": "…/skills/product-photos/SKILL.md", "skill_label": "product-photos", "sources": [{"quote": "don't crop the loaf so tight, I want to see the board and the crumbs", "date": "5 Nov 2026", "about": "Said about the sourdough photos. Applying it to every bake, not only loaves, is my reading.", "file_label": "feedback_photos_do_not_crop_tight_2026-11-05.md"}]}, {"id": "photos-upright-4-5", "kind": "edit", "title": "Product photos: export upright for the new shop theme", "what": "The skill tells me to export square photos. Since the shop theme update the product page shows images upright (4:5), and square photos get empty bands.", "from": "My own finding on 11 November, not a correction from you: the square photos I exported that day showed with empty bands above and below on the product page, and photos at 1200 by 1500 pixels filled the frame.", "origin": "assistant", "parts": [{"label": "The export size", "before": "3. Export square, 1200 pixels wide, as JPEG.", "after": "3. Export upright at 4:5, 1200 by 1500 pixels, as JPEG. The shop theme shows product images at 4:5; a square photo gets empty bands above and below."}], "conflicts": [], "yes": "The next photos come out 1200 by 1500 and fill the product page frame.", "no": "The skill keeps exporting square photos, which show with empty bands on the shop.", "pick": "Yes, if the shop still shows images upright when you look at a product page.", "file_label": "…/skills/product-photos/SKILL.md", "skill_label": "product-photos", "sources": []}, {"id": "new-customer-replies", "kind": "new", "title": "New skill: replying to customers", "what": "One place for how a reply to a customer is written. Today this is spread over four notes and two things you said in chat that were never written down.", "from": "Six of your corrections between 20 October and 16 November. Every rule in the draft names the note or the day it comes from.", "origin": "user", "points": ["How it sounds: like a person at the counter, two or three sentences, signed with your name only.", "Delivery: your sentence, and no day promised.", "Celebration cakes: the date on the order said back to the customer.", "Allergy questions: the product page's allergen line copied word for word, plus the nut kitchen sentence.", "Wholesale enquiries: forwarded to Sam, not answered."], "conflicts": ["Not settled. 20 Oct 2026: \"never promise a delivery day\". 14 Nov 2026: \"confirm the date back to them\". Your note says you have not said how the two fit. The draft says the date back as the date on their order, does not promise the cake arrives that day, and asks you if the customer wants that promise. That is my reading; tell me in the note box if it is wrong."], "yes": "I install it. The next time you ask me to go through the shop inbox, every draft follows these rules together, and wholesale enquiries go to Sam instead of getting a reply.", "no": "Nothing is installed. The four notes stay as they are, and the two things you said in chat about wholesale and sign-offs stay unwritten, so they can be missed again.", "pick": "Yes. Six corrections about the same job, two of them saved nowhere.", "file_label": "new skill: customer-replies", "skill_label": "customer-replies", "draft": "---\nname: customer-replies\ndescription: Draft replies to customers who write to the bakery's shop inbox. Use when Noor asks to \"go through the shop inbox\", \"draft replies\" or answer a customer email.\n---\n\n# Customer replies\n\nThe shop is two people. A reply should read like Noor talking to someone at the counter, and\nsome answers (allergies, delivery days, wholesale) have to be exactly right because a wrong one\ncosts a customer, or hurts one.\n\n## Before writing\n\n1. **Wholesale enquiries go to Sam, always.** Forward them to Sam and draft no reply, not even\n   one with the shop's retail prices. (Noor, 16 Nov 2026, in chat.)\n2. **Allergy questions are copied, never recalled.** Open the product page and copy its allergen\n   line word for word, then add that \"we bake in a kitchen that handles nuts\". If the page has no\n   allergen line, ask Noor instead of answering. A wrong answer here can hurt someone.\n   (Note: replies-allergens, 30 Oct 2026.)\n\n## Writing\n\n3. **Like a person at the counter.** Greet the customer by first name, two or three sentences,\n   no stock apology lines. A long apology reads like a call centre. (Note: replies-too-formal,\n   8 Nov 2026.)\n4. **Never promise a delivery day.** Say \"usually within 3 working days\" and nothing more exact.\n   The courier can miss a day, and a promised day that is missed becomes a refund request.\n   (Note: replies-never-promise-a-day, 20 Oct 2026.)\n5. **Celebration cakes: say the date back.** When the order carries a date, repeat it in the\n   reply so the customer knows it was seen. Saying their date back is not a promise that the\n   cake arrives that day; if they ask for that promise, ask Noor. (Note: replies-cake-dates,\n   14 Nov 2026.)\n6. **Sign with Noor's name only.** No \"Cheers\", no \"the bakery team\". Customers know her by\n   name. (Noor, 16 Nov 2026, in chat; note: newsletter-sign-off, 9 Nov 2026.)\n", "draft_words": 282, "sources": [{"quote": "too formal. write like a person at the counter, first name, two or three sentences.", "date": "8 Nov 2026", "about": "Said about a reply that opened with a long apology. You did not say whose first name; the draft reads it as greeting the customer by theirs, and signs with yours (16 Nov). That reading is mine.", "file_label": "feedback_replies_too_formal_2026-11-08.md"}, {"quote": "never promise a delivery day. say 'usually within 3 working days' and nothing more exact.", "date": "20 Oct 2026", "about": "Said after I told a customer her order would arrive on Thursday.", "file_label": "feedback_replies_never_promise_a_day_2026-10-20.md"}, {"quote": "if it's a celebration cake with a date on the order, confirm the date back to them. they need to know we saw it.", "date": "14 Nov 2026", "about": "Said about a birthday cake order.", "file_label": "feedback_replies_cake_dates_2026-11-14.md"}, {"quote": "allergy questions: don't answer from memory. copy the allergen line from the product page word for word, and say we bake in a kitchen that handles nuts.", "date": "30 Oct 2026", "about": "The step of asking you when a page has no allergen line comes from the same note.", "file_label": "feedback_replies_allergens_2026-10-30.md"}, {"quote": "wholesale goes to Sam, always. just forward it.", "date": "16 Nov 2026", "about": "Said in chat, never written down, after I answered a cafe's wholesale enquiry with retail prices.", "file_label": "user-messages.md"}, {"quote": "stop signing customer emails with cheers. just my name.", "date": "16 Nov 2026", "about": "Said in chat, never written down.", "file_label": "user-messages.md"}]}]};
 const PASS = DATA.pass;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -132,9 +231,10 @@ const rich = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 const state = { answers: {}, comments: {}, none: false, overall: "" };
 const cards = {};
 // Where marks are kept: "store" (a Claude artifact's own store), "server" (the local review server), or "local" (this browser only).
-let mode = "", ref = null, ready = false, saving = false, dirty = false, timer = null;
+let mode = "", ref = null, ready = false, saving = false, dirty = false, timer = null, note = "Opening your marks…", bad = false;
 
-function setStatus(text, bad) { const s = $("status"); s.textContent = text; s.classList.toggle("bad", !!bad); }
+function setStatus(text, isBad) { note = text; bad = !!isBad; showStatus(); }
+function showStatus() { const s = $("status"); s.textContent = note; s.classList.toggle("bad", bad); }
 function clock() { return new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
 function payload() { return { pass: PASS, answers: state.answers, comments: state.comments, none: state.none, overall: state.overall, savedAt: new Date().toISOString() }; }
 function touched() { return Object.keys(state.answers).length || Object.keys(state.comments).length || state.none || state.overall; }
@@ -142,25 +242,29 @@ function take(saved) {
   if (!saved || touched()) return;
   Object.assign(state, { answers: saved.answers || {}, comments: saved.comments || {}, none: !!saved.none, overall: saved.overall || "" });
 }
+function grow(ta) { if (ta.readOnly) return; ta.style.height = "auto"; ta.style.height = Math.max(44, ta.scrollHeight) + "px"; }
 
 function paint() {
   let n = 0;
   for (const p of DATA.proposals) {
     const a = state.answers[p.id] || "", c = cards[p.id];
     if (a) n++;
-    c.el.classList.toggle("yes", a === "yes"); c.el.classList.toggle("no", a === "no");
+    for (const el of [c.el, c.row, c.tick]) { el.classList.toggle("yes", a === "yes"); el.classList.toggle("no", a === "no"); }
+    c.mark.textContent = a === "yes" ? "Yes" : a === "no" ? "No" : "—";
+    c.stamp.textContent = a === "no" ? "No" : "Yes";
     c.y.setAttribute("aria-pressed", a === "yes"); c.n.setAttribute("aria-pressed", a === "no");
-    if (document.activeElement !== c.ta) c.ta.value = state.comments[p.id] || "";
+    if (document.activeElement !== c.ta) { c.ta.value = state.comments[p.id] || ""; grow(c.ta); }
   }
   $("none").checked = !!state.none;
-  if (document.activeElement !== $("overall")) $("overall").value = state.overall || "";
-  $("count").textContent = state.none ? "None of these" : n + " of " + DATA.proposals.length + " answered";
+  if (document.activeElement !== $("overall")) { $("overall").value = state.overall || ""; grow($("overall")); }
+  const total = DATA.proposals.length;
+  $("count").textContent = state.none ? "None of these." : n === total ? "All " + total + " answered." : n + " of " + total + " answered.";
 }
 
 function changed() {
   paint();
   try { localStorage.setItem("skill-improver-" + PASS, JSON.stringify(payload())); } catch (e) {}
-  if (mode === "local") { setStatus("Kept in this browser. Press Copy my choices when you are done."); return; }
+  if (mode === "local") { setStatus("Kept in this browser only: copy to hand it over."); return; }
   if (!mode) { dirty = true; return; }
   setStatus("Saving…");
   clearTimeout(timer);
@@ -177,62 +281,88 @@ async function flush() {
       const r = await fetch("marks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
       if (!r.ok) throw new Error("save refused");
     }
-    setStatus("Saved " + clock());
+    setStatus("Saved " + clock() + ".");
   } catch (e) { setStatus("Not saved. Press Copy my choices and paste it to Claude.", true); }
   saving = false;
   if (dirty) flush();
 }
 
 function partHtml(part) {
-  const before = part.before ? `<pre>${esc(part.before)}</pre>` : `<pre class="empty">Nothing here today</pre>`;
-  return `<div class="part"><span>${esc(part.label)}</span><div class="diff">
-    <div class="del"><i aria-label="Now">−</i>${before}</div>
-    <div class="add"><i aria-label="Proposed">+</i><pre>${esc(part.after)}</pre></div></div></div>`;
+  const before = part.before ? `<pre>${esc(part.before)}</pre>` : `<pre class="empty">Nothing here today. This is an addition.</pre>`;
+  return `<div class="part"><h4 class="label">${esc(part.label)}</h4><div class="edit">
+    <div class="was"><em>The skill now</em>${before}</div>
+    <div class="new"><em>Proposed</em><pre>${esc(part.after)}</pre></div></div></div>`;
 }
 
-function fromHtml(p) {
-  let h = `<b>Where it comes from</b>`;
-  if (p.origin === "assistant") h += `<p>Claude's own finding. It is not a correction from you.</p>`;
-  if (p.from) h += `<p>${rich(p.from)}</p>`;
-  for (const s of p.sources || []) {
-    h += `<p>You${s.date ? ", " + esc(s.date) : ""}: <q>${esc(s.quote)}</q>${s.about ? " " + rich(s.about) : ""}` +
-      (s.file_label ? ` <small>${esc(s.file_label)}</small>` : "") + `</p>`;
-  }
+function quoteHtml(s) {
+  return `<figure><blockquote>${esc(s.quote)}</blockquote><figcaption><b>You${s.date ? ", " + esc(s.date) : ""}.</b>` +
+    (s.about ? " " + rich(s.about) : "") + (s.file_label ? `<code>${esc(s.file_label)}</code>` : "") + `</figcaption></figure>`;
+}
+
+function saidHtml(p) {
+  let h = `<h4 class="label">Where it comes from</h4>`;
+  if (p.origin === "assistant") h += `<p class="own">Claude's own finding. It is not a correction from you.</p>`;
+  if (p.from) h += `<p class="plain">${rich(p.from)}</p>`;
+  const src = p.sources || [], first = src.length > 3 ? src.slice(0, 2) : src, rest = src.slice(first.length);
+  h += first.map(quoteHtml).join("");
+  if (rest.length) h += `<details class="more"><summary>${rest.length} more of your corrections behind this</summary><div>${rest.map(quoteHtml).join("")}</div></details>`;
   return h;
 }
 
-for (const p of DATA.proposals) {
-  const el = document.createElement("section");
-  el.className = "card";
+const total = DATA.proposals.length;
+DATA.proposals.forEach((p, i) => {
+  const isNew = p.kind === "new", el = document.createElement("article");
+  el.className = "item"; el.id = "p-" + p.id;
   let body = "";
   if (p.parts) body += p.parts.map(partHtml).join("");
-  if (p.points && p.points.length) body += `<div class="part"><span>What it covers</span><ul class="points">` + p.points.map(t => `<li>${rich(t)}</li>`).join("") + `</ul></div>`;
-  if (p.conflicts && p.conflicts.length) body += `<div class="part"><span>Where your corrections disagree, and which one the draft follows</span><ul class="points">` +
+  if (p.points && p.points.length) body += `<div class="part"><h4 class="label">What it covers</h4><ul class="points">` + p.points.map(t => `<li>${rich(t)}</li>`).join("") + `</ul></div>`;
+  if (p.conflicts && p.conflicts.length) body += `<div class="part"><h4 class="label">Where your corrections disagree, and which one the draft follows</h4><ul class="points">` +
     p.conflicts.map(t => `<li>${rich(t)}</li>`).join("") + `</ul></div>`;
-  if (p.draft) body += `<details><summary>Read the full draft (${esc(p.draft_words)} words)</summary><div class="draft"><pre>${esc(p.draft)}</pre></div></details>`;
+  if (p.draft) body += `<details class="draftbox"><summary>Read the full draft (${esc(p.draft_words)} words)</summary><div class="draft"><pre>${esc(p.draft)}</pre></div></details>`;
+  const kind = isNew ? `New skill <strong>${esc(p.skill_label)}</strong>` : `Edit to the skill <strong>${esc(p.skill_label)}</strong><code>${esc(p.file_label)}</code>`;
+  const mine = /^\s*yes\b/i.test(p.pick || "") ? "y" : /^\s*no\b/i.test(p.pick || "") ? "n" : "";
   el.innerHTML = `
-    <div><div class="file">${esc(p.file_label)}</div><h3>${esc(p.title)}</h3></div>
+    <div class="num"><b>${i + 1}</b><span>of ${total}</span></div>
+    <div class="stamp" aria-hidden="true"></div>
+    <div class="head"><p class="kind">${kind}</p><h3>${esc(p.title)}</h3></div>
     <p class="what">${rich(p.what)}</p>
-    <div class="from">${fromHtml(p)}</div>
+    <div class="said">${saidHtml(p)}</div>
     ${body}
-    <dl><dt>If yes</dt><dd>${rich(p.yes)}</dd><dt>If no</dt><dd>${rich(p.no)}</dd><dt>My pick</dt><dd>${rich(p.pick)}</dd></dl>
-    <div class="choice"><button type="button" class="y" id="yes-${esc(p.id)}">Yes</button><button type="button" class="n" id="no-${esc(p.id)}">No</button></div>
-    <textarea id="note-${esc(p.id)}" placeholder="Note on this one" aria-label="Note on: ${esc(p.title)}"></textarea>`;
-  const y = el.querySelector(".y"), n = el.querySelector(".n"), ta = el.querySelector("textarea");
-  y.addEventListener("click", () => { state.answers[p.id] = state.answers[p.id] === "yes" ? "" : "yes"; if (state.answers[p.id]) state.none = false; changed(); });
-  n.addEventListener("click", () => { state.answers[p.id] = state.answers[p.id] === "no" ? "" : "no"; if (state.answers[p.id]) state.none = false; changed(); });
-  ta.addEventListener("input", () => { state.comments[p.id] = ta.value; changed(); });
-  cards[p.id] = { el, y, n, ta };
-  const group = $(p.kind === "new" ? "news" : "edits");
+    <div class="means"><div class="y"><h4 class="label">If yes</h4><p>${rich(p.yes)}</p></div><div class="n"><h4 class="label">If no</h4><p>${rich(p.no)}</p></div></div>
+    <p class="pick"><span class="label">My pick</span>${rich(p.pick)}</p>
+    <div class="choice"><button type="button" class="y${mine === "y" ? " mine" : ""}" id="yes-${esc(p.id)}">${isNew ? "Yes, install it" : "Yes, change it"}</button><button type="button" class="n${mine === "n" ? " mine" : ""}" id="no-${esc(p.id)}">${isNew ? "No, don't" : "No, leave it"}</button></div>
+    <textarea id="note-${esc(p.id)}" rows="1" placeholder="A note on this one, if you have one" aria-label="Note on: ${esc(p.title)}"></textarea>`;
+  const y = el.querySelector(".choice .y"), n = el.querySelector(".choice .n"), ta = el.querySelector("textarea");
+  const answer = v => { state.answers[p.id] = state.answers[p.id] === v ? "" : v; if (!state.answers[p.id]) delete state.answers[p.id]; else state.none = false; changed(); };
+  y.addEventListener("click", () => answer("yes"));
+  n.addEventListener("click", () => answer("no"));
+  ta.addEventListener("input", () => { state.comments[p.id] = ta.value; grow(ta); changed(); });
+  const go = () => el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  const row = document.createElement("li");
+  row.innerHTML = `<button type="button"><i>${i + 1}</i><span>${esc(p.title)}</span><b>—</b></button>`;
+  row.firstChild.addEventListener("click", go);
+  $("index").appendChild(row);
+  const tick = document.createElement("button");
+  tick.type = "button"; tick.setAttribute("aria-label", "Go to " + (i + 1) + ": " + p.title);
+  tick.addEventListener("click", go);
+  $("ticks").appendChild(tick);
+  cards[p.id] = { el, y, n, ta, row, tick, mark: row.querySelector("b"), stamp: el.querySelector(".stamp") };
+  const group = $(isNew ? "news" : "edits");
   group.hidden = false;
   group.appendChild(el);
-}
+});
+for (const id of ["edits", "news"]) $(id).querySelector("small").textContent = $(id).querySelectorAll(".item").length + " to decide";
+const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(PASS);
+$("over").textContent = "For your review" + (day ? " · " + Number(day[3]) + " " + ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][day[2] - 1] + " " + day[1] : "");
 $("title").textContent = DATA.title;
 $("lede").textContent = DATA.lede;
-$("keptsum").textContent = DATA.kept_title || "What stays a note";
-$("kept").innerHTML = (DATA.kept || []).map(t => `<p>${rich(t)}</p>`).join("");
+if ((DATA.kept || []).length) {
+  $("keptgroup").hidden = false;
+  if (DATA.kept_title) { $("keptlede").hidden = false; $("keptlede").textContent = DATA.kept_title; }
+  $("kept").innerHTML = DATA.kept.map(t => { const k = t.indexOf(": "); return "<p>" + (k > 0 && k < 72 ? "<b>" + rich(t.slice(0, k + 1)) + "</b>" + rich(t.slice(k + 1)) : rich(t)) + "</p>"; }).join("");
+}
 $("none").addEventListener("change", e => { state.none = e.target.checked; if (state.none) state.answers = {}; changed(); });
-$("overall").addEventListener("input", e => { state.overall = e.target.value; changed(); });
+$("overall").addEventListener("input", e => { state.overall = e.target.value; grow(e.target); changed(); });
 for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("click", async () => {
   const text = JSON.stringify(payload(), null, 2);
   try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
@@ -240,17 +370,19 @@ for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("cl
     $("fallback").hidden = false; $("fallbacktext").value = text;
     $("fallbacktext").focus(); $("fallbacktext").select();
     $("fallback").scrollIntoView({ block: "center" });
-    b.textContent = "Select the text below";
+    b.textContent = "Select the text";
   }
   setTimeout(() => { b.textContent = "Copy my choices"; }, 2500);
 });
 paint();
+addEventListener("resize", () => document.querySelectorAll("textarea").forEach(grow));
 
 function useLocal() {
   mode = "local"; ready = true;
   try { take(JSON.parse(localStorage.getItem("skill-improver-" + PASS) || "null")); } catch (e) {}
+  document.querySelector(".copy").classList.add("main");
   paint();
-  setStatus("Kept in this browser. Press Copy my choices when you are done.");
+  setStatus("Kept in this browser only: copy to hand it over.");
 }
 
 (async () => {
@@ -265,7 +397,7 @@ function useLocal() {
         const saved = snap.exists ? snap.data() : null;
         take(saved);
         mode = "store"; ready = true; paint();
-        setStatus(saved ? "Your marks are loaded" : "Nothing marked yet");
+        setStatus(saved ? "Your marks are loaded." : "Every tap saves.");
         if (dirty) flush();
         return;
       } catch (e) { ref = null; }
@@ -280,7 +412,7 @@ function useLocal() {
         const has = saved && saved.pass === PASS;
         if (has) take(saved);
         mode = "server"; ready = true; paint();
-        setStatus(has ? "Your marks are loaded" : "Nothing marked yet");
+        setStatus(has ? "Your marks are loaded." : "Every tap saves.");
         if (dirty) flush();
         return;
       }

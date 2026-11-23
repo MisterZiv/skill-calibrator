@@ -10,8 +10,8 @@ nothing while the check fails. It writes two files with the same content:
 The page loads nothing from the internet: no fonts, no scripts, no images.
 
 It works out by itself where to keep the person's marks, and tells them at the bottom of the
-screen: "Saved 14:02:11" when marks go somewhere you can read, or "Kept in this browser. Press
-Copy my choices when you are done." when they do not.
+screen: "Saved 14:02:11" when marks go somewhere you can read, or "Kept in this browser only: copy to
+hand it over." when they do not.
 
 Pick the first route that fits. Ask which device they will review on; a link that does not open
 on the phone in their hand is not a review page.
