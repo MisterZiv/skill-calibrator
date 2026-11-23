@@ -2,5 +2,15 @@
   "name": "skill-calibrator",
   "description": "Turns the corrections you have given Claude into proposed edits to your skills, shown on one yes/no review page. Nothing changes until you say yes per item.",
   "version": "0.1.0",
-  "author": { "name": "Ziv Meiri" }
+  "author": {
+    "name": "Ziv Meiri"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/MisterZiv/skill-calibrator",
+  "keywords": [
+    "skills",
+    "memory",
+    "feedback",
+    "review"
+  ]
 }
