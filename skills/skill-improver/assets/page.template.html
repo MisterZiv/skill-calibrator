@@ -1,0 +1,284 @@
+<title>Proposed Skill Edits</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column of decision cards. Each card shows the skill text now and proposed, like a diff, then Yes / No. */
+:root {
+  --bg: #f1f4f3; --surface: #ffffff; --ink: #13201c; --muted: #56655f; --line: #d5ddd9;
+  --accent: #0d6a5b; --accent-ink: #ffffff;
+  --del-bg: #fbeceb; --del-ink: #8a2a22; --add-bg: #e6f4ec; --add-ink: #14573a;
+  --no: #8a2a22; --quote: #eef2f0; --bad: #a3271d;
+  --display: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1614; --surface: #17211e; --ink: #e6efeb; --muted: #9db0a8; --line: #2b3a35;
+  --accent: #4fc3ab; --accent-ink: #06231d;
+  --del-bg: #33201e; --del-ink: #f0a9a1; --add-bg: #17322a; --add-ink: #9fe0bf;
+  --no: #f0a9a1; --quote: #1c2925; --bad: #ff9f94; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1614; --surface: #17211e; --ink: #e6efeb; --muted: #9db0a8; --line: #2b3a35;
+  --accent: #4fc3ab; --accent-ink: #06231d;
+  --del-bg: #33201e; --del-ink: #f0a9a1; --add-bg: #17322a; --add-ink: #9fe0bf;
+  --no: #f0a9a1; --quote: #1c2925; --bad: #ff9f94; color-scheme: dark }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 132px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.12; font-weight: 600; letter-spacing: -0.01em; }
+p, dd, li { text-wrap: pretty; margin: 0; }
+.lede { color: var(--muted); max-width: 62ch; margin-top: 10px; }
+.group { display: flex; flex-direction: column; gap: 16px; }
+.group > h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px;
+  display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.card.yes { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.card.no { border-color: var(--no); box-shadow: inset 4px 0 0 var(--no); }
+.file { font: 500 12.5px/1.3 var(--mono); color: var(--accent); overflow-wrap: anywhere; }
+.card h3 { font-size: 21px; line-height: 1.2; font-weight: 600; margin-top: 4px; }
+.what { max-width: 62ch; }
+.from { background: var(--quote); border-radius: 4px; padding: 12px 14px; font-size: 14.5px; display: flex; flex-direction: column; gap: 8px; }
+.from b { font: 600 11.5px/1.3 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.from q { font-style: italic; }
+.from small { color: var(--muted); font-size: 13px; }
+.part { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.part > span { font: 600 13.5px/1.3 var(--display); }
+.diff { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.diff div { display: grid; grid-template-columns: 22px minmax(0, 1fr); padding: 10px 12px 10px 8px; }
+.diff div + div { border-top: 1px solid var(--line); }
+.diff i { font: 500 13px/1.6 var(--mono); font-style: normal; }
+.diff pre, .draft pre, .fallback textarea { margin: 0; font: 400 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.del { background: var(--del-bg); color: var(--del-ink); }
+.add { background: var(--add-bg); color: var(--add-ink); }
+.empty { color: var(--muted); font-style: italic; }
+details { border: 1px solid var(--line); border-radius: 4px; }
+summary { cursor: pointer; padding: 11px 14px; font: 600 14px/1.3 var(--display); }
+summary:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.draft { padding: 0 14px 14px; }
+.points { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.copy { border: 1.5px solid var(--line); background: transparent; color: var(--ink); border-radius: 4px; min-height: 40px; padding: 0 14px;
+  font: 600 14px/1 var(--display); cursor: pointer; }
+header .copy { margin-top: 14px; }
+code { font: 400 12.5px/1.4 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; font-size: 15px; }
+dt { font: 600 13.5px/1.7 var(--display); color: var(--muted); }
+dd { margin: 0; }
+.choice { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice button { flex: 1 1 140px; min-height: 48px; border-radius: 4px; border: 1.5px solid var(--line); background: transparent;
+  color: var(--ink); font: 600 15px/1 var(--display); cursor: pointer; }
+.choice button[aria-pressed="true"].y { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.choice button[aria-pressed="true"].n { background: var(--no); border-color: var(--no); color: var(--surface); }
+textarea { width: 100%; box-sizing: border-box; min-height: 64px; resize: vertical; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); padding: 10px 12px; }
+.none { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; }
+.none input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--no); flex: none; }
+.kept { color: var(--muted); font-size: 14.5px; padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.fallback { display: flex; flex-direction: column; gap: 8px; }
+.fallback textarea { min-height: 180px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line);
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.bar div { max-width: 760px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  font: 500 14px/1.3 var(--display); font-variant-numeric: tabular-nums; }
+#status.bad { color: var(--bad); }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <p class="lede" id="lede"></p>
+    <button type="button" class="copy" data-copy>Copy my choices</button>
+  </header>
+  <div class="group" id="edits" hidden><h2>Edits to skills you already have</h2></div>
+  <div class="group" id="news" hidden><h2>New skills</h2></div>
+  <div class="group">
+    <h2>Left as notes on purpose</h2>
+    <details>
+      <summary id="keptsum">What stays a note</summary>
+      <div class="kept" id="kept"></div>
+    </details>
+  </div>
+  <div class="group">
+    <h2>None of these work</h2>
+    <section class="card">
+      <label class="none"><input type="checkbox" id="none"><span>None of these work. Change nothing, and tell me below what a useful pass would look like.</span></label>
+      <textarea id="overall" placeholder="Notes on the whole pass" aria-label="Notes on the whole pass"></textarea>
+    </section>
+    <section class="card fallback" id="fallback" hidden>
+      <p>Copy did not work in this browser. Select all of the text below, copy it, and paste it to Claude.</p>
+      <textarea id="fallbacktext" readonly aria-label="Your choices as text"></textarea>
+    </section>
+  </div>
+</div>
+<div class="bar"><div><span id="count"></span><span id="status" role="status">Opening your marks…</span><button type="button" class="copy" data-copy>Copy my choices</button></div></div>
+
+<script>
+const DATA = __DATA__;
+const PASS = DATA.pass;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rich = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const state = { answers: {}, comments: {}, none: false, overall: "" };
+const cards = {};
+// Where marks are kept: "store" (a Claude artifact's own store), "server" (the local review server), or "local" (this browser only).
+let mode = "", ref = null, ready = false, saving = false, dirty = false, timer = null;
+
+function setStatus(text, bad) { const s = $("status"); s.textContent = text; s.classList.toggle("bad", !!bad); }
+function clock() { return new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
+function payload() { return { pass: PASS, answers: state.answers, comments: state.comments, none: state.none, overall: state.overall, savedAt: new Date().toISOString() }; }
+function touched() { return Object.keys(state.answers).length || Object.keys(state.comments).length || state.none || state.overall; }
+function take(saved) {
+  if (!saved || touched()) return;
+  Object.assign(state, { answers: saved.answers || {}, comments: saved.comments || {}, none: !!saved.none, overall: saved.overall || "" });
+}
+
+function paint() {
+  let n = 0;
+  for (const p of DATA.proposals) {
+    const a = state.answers[p.id] || "", c = cards[p.id];
+    if (a) n++;
+    c.el.classList.toggle("yes", a === "yes"); c.el.classList.toggle("no", a === "no");
+    c.y.setAttribute("aria-pressed", a === "yes"); c.n.setAttribute("aria-pressed", a === "no");
+    if (document.activeElement !== c.ta) c.ta.value = state.comments[p.id] || "";
+  }
+  $("none").checked = !!state.none;
+  if (document.activeElement !== $("overall")) $("overall").value = state.overall || "";
+  $("count").textContent = state.none ? "None of these" : n + " of " + DATA.proposals.length + " answered";
+}
+
+function changed() {
+  paint();
+  try { localStorage.setItem("skill-improver-" + PASS, JSON.stringify(payload())); } catch (e) {}
+  if (mode === "local") { setStatus("Kept in this browser. Press Copy my choices when you are done."); return; }
+  if (!mode) { dirty = true; return; }
+  setStatus("Saving…");
+  clearTimeout(timer);
+  timer = setTimeout(flush, 600);
+}
+
+async function flush() {
+  if (!ready) return;
+  if (saving) { dirty = true; return; }
+  saving = true; dirty = false;
+  try {
+    if (mode === "store") await ref.set(payload());
+    else {
+      const r = await fetch("marks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
+      if (!r.ok) throw new Error("save refused");
+    }
+    setStatus("Saved " + clock());
+  } catch (e) { setStatus("Not saved. Press Copy my choices and paste it to Claude.", true); }
+  saving = false;
+  if (dirty) flush();
+}
+
+function partHtml(part) {
+  const before = part.before ? `<pre>${esc(part.before)}</pre>` : `<pre class="empty">Nothing here today</pre>`;
+  return `<div class="part"><span>${esc(part.label)}</span><div class="diff">
+    <div class="del"><i aria-label="Now">−</i>${before}</div>
+    <div class="add"><i aria-label="Proposed">+</i><pre>${esc(part.after)}</pre></div></div></div>`;
+}
+
+function fromHtml(p) {
+  let h = `<b>Where it comes from</b>`;
+  if (p.origin === "assistant") h += `<p>Claude's own finding. It is not a correction from you.</p>`;
+  if (p.from) h += `<p>${rich(p.from)}</p>`;
+  for (const s of p.sources || []) {
+    h += `<p>You${s.date ? ", " + esc(s.date) : ""}: <q>${esc(s.quote)}</q>${s.about ? " " + rich(s.about) : ""}` +
+      (s.file_label ? ` <small>${esc(s.file_label)}</small>` : "") + `</p>`;
+  }
+  return h;
+}
+
+for (const p of DATA.proposals) {
+  const el = document.createElement("section");
+  el.className = "card";
+  let body = "";
+  if (p.parts) body += p.parts.map(partHtml).join("");
+  if (p.points && p.points.length) body += `<div class="part"><span>What it covers</span><ul class="points">` + p.points.map(t => `<li>${rich(t)}</li>`).join("") + `</ul></div>`;
+  if (p.conflicts && p.conflicts.length) body += `<div class="part"><span>Where your corrections disagree, and which one the draft follows</span><ul class="points">` +
+    p.conflicts.map(t => `<li>${rich(t)}</li>`).join("") + `</ul></div>`;
+  if (p.draft) body += `<details><summary>Read the full draft (${esc(p.draft_words)} words)</summary><div class="draft"><pre>${esc(p.draft)}</pre></div></details>`;
+  el.innerHTML = `
+    <div><div class="file">${esc(p.file_label)}</div><h3>${esc(p.title)}</h3></div>
+    <p class="what">${rich(p.what)}</p>
+    <div class="from">${fromHtml(p)}</div>
+    ${body}
+    <dl><dt>If yes</dt><dd>${rich(p.yes)}</dd><dt>If no</dt><dd>${rich(p.no)}</dd><dt>My pick</dt><dd>${rich(p.pick)}</dd></dl>
+    <div class="choice"><button type="button" class="y" id="yes-${esc(p.id)}">Yes</button><button type="button" class="n" id="no-${esc(p.id)}">No</button></div>
+    <textarea id="note-${esc(p.id)}" placeholder="Note on this one" aria-label="Note on: ${esc(p.title)}"></textarea>`;
+  const y = el.querySelector(".y"), n = el.querySelector(".n"), ta = el.querySelector("textarea");
+  y.addEventListener("click", () => { state.answers[p.id] = state.answers[p.id] === "yes" ? "" : "yes"; if (state.answers[p.id]) state.none = false; changed(); });
+  n.addEventListener("click", () => { state.answers[p.id] = state.answers[p.id] === "no" ? "" : "no"; if (state.answers[p.id]) state.none = false; changed(); });
+  ta.addEventListener("input", () => { state.comments[p.id] = ta.value; changed(); });
+  cards[p.id] = { el, y, n, ta };
+  const group = $(p.kind === "new" ? "news" : "edits");
+  group.hidden = false;
+  group.appendChild(el);
+}
+$("title").textContent = DATA.title;
+$("lede").textContent = DATA.lede;
+$("keptsum").textContent = DATA.kept_title || "What stays a note";
+$("kept").innerHTML = (DATA.kept || []).map(t => `<p>${rich(t)}</p>`).join("");
+$("none").addEventListener("change", e => { state.none = e.target.checked; if (state.none) state.answers = {}; changed(); });
+$("overall").addEventListener("input", e => { state.overall = e.target.value; changed(); });
+for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("click", async () => {
+  const text = JSON.stringify(payload(), null, 2);
+  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+  catch (e) {
+    $("fallback").hidden = false; $("fallbacktext").value = text;
+    $("fallbacktext").focus(); $("fallbacktext").select();
+    $("fallback").scrollIntoView({ block: "center" });
+    b.textContent = "Select the text below";
+  }
+  setTimeout(() => { b.textContent = "Copy my choices"; }, 2500);
+});
+paint();
+
+function useLocal() {
+  mode = "local"; ready = true;
+  try { take(JSON.parse(localStorage.getItem("skill-improver-" + PASS) || "null")); } catch (e) {}
+  paint();
+  setStatus("Kept in this browser. Press Copy my choices when you are done.");
+}
+
+(async () => {
+  // 1. Inside a Claude artifact: the artifact's own store.
+  if (window.claude && window.claude.use) {
+    let db = null;
+    try { db = await window.claude.use("db"); } catch (e) {}
+    if (db) {
+      try {
+        ref = db.doc("marks/" + PASS);
+        const snap = await Promise.race([ref.get(), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 10000))]);
+        const saved = snap.exists ? snap.data() : null;
+        take(saved);
+        mode = "store"; ready = true; paint();
+        setStatus(saved ? "Your marks are loaded" : "Nothing marked yet");
+        if (dirty) flush();
+        return;
+      } catch (e) { ref = null; }
+    }
+  }
+  // 2. Served by the local review server: marks go to a file next to the page.
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    try {
+      const r = await fetch("marks", { cache: "no-store" });
+      if (r.ok && (r.headers.get("content-type") || "").includes("json")) {
+        const saved = await r.json();
+        const has = saved && saved.pass === PASS;
+        if (has) take(saved);
+        mode = "server"; ready = true; paint();
+        setStatus(has ? "Your marks are loaded" : "Nothing marked yet");
+        if (dirty) flush();
+        return;
+      }
+    } catch (e) {}
+  }
+  // 3. A plain file, or nothing to save to: this browser only, handed over with Copy my choices.
+  useLocal();
+})();
+</script>

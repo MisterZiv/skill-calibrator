@@ -1,0 +1,264 @@
+{
+  "pass": "2026-11-23",
+  "title": "Your corrections since 1 October, turned into proposed skill changes",
+  "lede": "Seven proposals. Four change the newsletter skill, two change the product photos skill, and one gathers your customer-reply corrections into a new skill. Nothing is installed or changed until you say yes here, and every tap saves.",
+  "sources_read": [
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_newsletter_keep_it_short_2026-10-12.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_newsletter_start_with_the_bread_2026-10-28.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_newsletter_recipes_can_run_long_2026-11-03.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_newsletter_no_prices_2026-11-09.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_newsletter_sign_off_2026-11-09.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_photos_do_not_crop_tight_2026-11-05.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/reference_shop_theme_image_shape_2026-11-11.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_replies_never_promise_a_day_2026-10-20.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_replies_allergens_2026-10-30.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_replies_refunds_2026-11-02.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_replies_too_formal_2026-11-08.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_replies_cake_dates_2026-11-14.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_social_three_hashtags_2026-11-10.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_short_paragraphs_2026-10-15.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_ask_before_spending_2026-10-22.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_spreadsheet_dates_day_first_2026-11-12.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/project_christmas_hampers_2026-11-06.md",
+    "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/project_order_export_checked_2026-11-18.md",
+    "../../../sample-setup/dot-claude/CLAUDE.md",
+    "sources/user-messages.md"
+  ],
+  "not_quotes": [],
+  "kept_title": "What stays a note: 10 of 22 corrections",
+  "kept": [
+    "How I talk to you (4): short paragraphs and no bullet lists, British spelling, prices in pounds, plain words. These apply to every reply, not to one job, so a skill is the wrong place. They stay in your notes and your CLAUDE.md.",
+    "Money (2): asking before any purchase, and refunds over 20 pounds coming to you first. Rules about money must hold everywhere, not only when one skill happens to be in use.",
+    "Spreadsheet dates day first (1): the spreadsheet helper comes from a plugin, and an update to the plugin would undo any edit. Your note keeps doing the job.",
+    "Christmas hampers close on 15 December (1): this is about one page and one season, so it stays with the shop's notes.",
+    "The baking sheet skill (1): you went through it line by line on 18 November and said to leave it alone, so this pass leaves it alone.",
+    "A later pass, not started: social posts. One correction so far (three hashtags at most), and no skill for social posts yet."
+  ],
+  "proposals": [
+    {
+      "id": "newsletter-open-with-the-bread",
+      "kind": "edit",
+      "file": "../../../sample-setup/dot-claude/skills/newsletter/SKILL.md",
+      "title": "Newsletter: open with the bread, not the weather",
+      "what": "The skill tells me to open with a line about the weather or the time of year. On 28 October you said the opposite.",
+      "origin": "user",
+      "sources": [
+        {
+          "quote": "stop opening with the weather. start with the bread.",
+          "date": "28 Oct 2026",
+          "file": "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_newsletter_start_with_the_bread_2026-10-28.md",
+          "about": "Said about a Friday draft that opened with two lines about autumn rain."
+        }
+      ],
+      "parts": [
+        {
+          "label": "The opening line",
+          "before": "- Open with a seasonal greeting: a line about the weather or the time of year.",
+          "after": "- Open with this week's main bake: name it in the first sentence. The first line is what shows in the inbox preview."
+        }
+      ],
+      "conflicts": [],
+      "yes": "Next Friday's draft starts by naming the week's main bake, and that is what people see in their inbox before they open it.",
+      "no": "The skill keeps telling me to open with the weather. Your note says the opposite, so the weather opening can come back.",
+      "pick": "Yes."
+    },
+    {
+      "id": "newsletter-no-prices",
+      "kind": "edit",
+      "file": "../../../sample-setup/dot-claude/skills/newsletter/SKILL.md",
+      "title": "Newsletter: link to the shop, no prices in the email",
+      "what": "The skill tells me to put a price next to each product. On 9 November you said the opposite.",
+      "origin": "user",
+      "sources": [
+        {
+          "quote": "no prices in the newsletter text. prices change, the email doesn't. link to the shop.",
+          "date": "9 Nov 2026",
+          "file": "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_newsletter_no_prices_2026-11-09.md",
+          "about": "Said after a customer quoted an old email price back at you."
+        }
+      ],
+      "parts": [
+        {
+          "label": "The line about prices",
+          "before": "- Put the price next to each product you mention.",
+          "after": "- No prices in the email. Name the product and link to its page in the shop: prices change, and an email cannot be corrected once it is sent."
+        }
+      ],
+      "conflicts": [],
+      "yes": "Next Friday's draft names each bake and links to it, with no figures.",
+      "no": "The skill keeps telling me to print prices, so an old price can end up in a customer's inbox again.",
+      "pick": "Yes."
+    },
+    {
+      "id": "newsletter-length-and-recipes",
+      "kind": "edit",
+      "file": "../../../sample-setup/dot-claude/skills/newsletter/SKILL.md",
+      "title": "Newsletter: short, except a recipe, which is written in full",
+      "what": "The skill says every issue stays under 200 words. You asked for short on 12 October, then on 3 November said 200 words is too tight when there is a recipe.",
+      "origin": "user",
+      "sources": [
+        {
+          "quote": "keep it short, nobody reads a long newsletter",
+          "date": "12 Oct 2026",
+          "file": "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_newsletter_keep_it_short_2026-10-12.md",
+          "about": "Said after a 340-word draft."
+        },
+        {
+          "quote": "200 words is too tight when there's a recipe in it. recipes can run long, the rest stays short.",
+          "date": "3 Nov 2026",
+          "file": "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_newsletter_recipes_can_run_long_2026-11-03.md",
+          "about": "Said when I cut the soda bread recipe to fit the word limit."
+        }
+      ],
+      "parts": [
+        {
+          "label": "The length rule",
+          "before": "- Keep every issue under 200 words.",
+          "after": "- Keep every issue under 200 words, except a recipe: write the recipe in full, with every step, and keep everything around it short. A recipe with steps missing is useless."
+        }
+      ],
+      "conflicts": [
+        "12 Oct 2026: \"keep it short, nobody reads a long newsletter\". 3 Nov 2026: \"recipes can run long, the rest stays short\". The draft follows both: the later, more specific one makes the exception for recipes, and the earlier one still holds for everything else."
+      ],
+      "yes": "An issue with a recipe carries the whole recipe; the rest of that issue, and every issue without a recipe, stays under 200 words.",
+      "no": "The skill keeps the flat 200-word limit, so I may cut a recipe short again.",
+      "pick": "Yes."
+    },
+    {
+      "id": "newsletter-sign-off",
+      "kind": "edit",
+      "file": "../../../sample-setup/dot-claude/skills/newsletter/SKILL.md",
+      "title": "Newsletter: signed by you, not the bakery team",
+      "what": "The skill tells me to sign off from the bakery team. On 9 November you asked me to sign it from you.",
+      "origin": "user",
+      "sources": [
+        {
+          "quote": "sign it from me, Noor, not 'the bakery team'. there are two of us.",
+          "date": "9 Nov 2026",
+          "file": "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_newsletter_sign_off_2026-11-09.md",
+          "about": "Said about the newsletter."
+        }
+      ],
+      "parts": [
+        {
+          "label": "The sign-off",
+          "before": "- Sign off \"Warm regards, the bakery team\".",
+          "after": "- Sign off with Noor's first name only. Customers know her by name from the market stall."
+        }
+      ],
+      "conflicts": [],
+      "yes": "Next Friday's newsletter ends with your first name.",
+      "no": "The skill keeps the bakery team sign-off, which you have already asked me to stop.",
+      "pick": "Yes."
+    },
+    {
+      "id": "photos-room-around-the-loaf",
+      "kind": "edit",
+      "file": "../../../sample-setup/dot-claude/skills/product-photos/SKILL.md",
+      "title": "Product photos: leave the board and crumbs in the frame",
+      "what": "The skill tells me to crop tight so the product fills the frame. On 5 November you said the opposite.",
+      "origin": "user",
+      "sources": [
+        {
+          "quote": "don't crop the loaf so tight, I want to see the board and the crumbs",
+          "date": "5 Nov 2026",
+          "file": "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_photos_do_not_crop_tight_2026-11-05.md",
+          "about": "Said about the sourdough photos. Applying it to every bake, not only loaves, is my reading."
+        }
+      ],
+      "parts": [
+        {
+          "label": "The crop",
+          "before": "2. Crop tight on the product so it fills the frame.",
+          "after": "2. Crop with room around the bake: keep the board, the crumbs and some table in frame. They make it look baked that morning, not like a catalogue."
+        }
+      ],
+      "conflicts": [],
+      "yes": "The next photos you send come back with the board and crumbs still in the picture.",
+      "no": "The skill keeps telling me to crop tight, so the loaf fills the frame again.",
+      "pick": "Yes."
+    },
+    {
+      "id": "photos-upright-4-5",
+      "kind": "edit",
+      "file": "../../../sample-setup/dot-claude/skills/product-photos/SKILL.md",
+      "title": "Product photos: export upright for the new shop theme",
+      "what": "The skill tells me to export square photos. Since the shop theme update the product page shows images upright (4:5), and square photos get empty bands.",
+      "origin": "assistant",
+      "from": "My own finding on 11 November, not a correction from you: the square photos I exported that day showed with empty bands above and below on the product page, and photos at 1200 by 1500 pixels filled the frame.",
+      "sources": [],
+      "parts": [
+        {
+          "label": "The export size",
+          "before": "3. Export square, 1200 pixels wide, as JPEG.",
+          "after": "3. Export upright at 4:5, 1200 by 1500 pixels, as JPEG. The shop theme shows product images at 4:5; a square photo gets empty bands above and below."
+        }
+      ],
+      "conflicts": [],
+      "yes": "The next photos come out 1200 by 1500 and fill the product page frame.",
+      "no": "The skill keeps exporting square photos, which show with empty bands on the shop.",
+      "pick": "Yes, if the shop still shows images upright when you look at a product page."
+    },
+    {
+      "id": "new-customer-replies",
+      "kind": "new",
+      "skill": "customer-replies",
+      "draft_path": "drafts/customer-replies/SKILL.md",
+      "title": "New skill: replying to customers",
+      "what": "One place for how a reply to a customer is written. Today this is spread over four notes and two things you said in chat that were never written down.",
+      "from": "Six of your corrections between 20 October and 16 November. Every rule in the draft names the note or the day it comes from.",
+      "origin": "user",
+      "sources": [
+        {
+          "quote": "too formal. write like a person at the counter, first name, two or three sentences.",
+          "date": "8 Nov 2026",
+          "file": "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_replies_too_formal_2026-11-08.md",
+          "about": "Said about a reply that opened with a long apology. You did not say whose first name; the draft reads it as greeting the customer by theirs, and signs with yours (16 Nov). That reading is mine."
+        },
+        {
+          "quote": "never promise a delivery day. say 'usually within 3 working days' and nothing more exact.",
+          "date": "20 Oct 2026",
+          "file": "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_replies_never_promise_a_day_2026-10-20.md",
+          "about": "Said after I told a customer her order would arrive on Thursday."
+        },
+        {
+          "quote": "if it's a celebration cake with a date on the order, confirm the date back to them. they need to know we saw it.",
+          "date": "14 Nov 2026",
+          "file": "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_replies_cake_dates_2026-11-14.md",
+          "about": "Said about a birthday cake order."
+        },
+        {
+          "quote": "allergy questions: don't answer from memory. copy the allergen line from the product page word for word, and say we bake in a kitchen that handles nuts.",
+          "date": "30 Oct 2026",
+          "file": "../../../sample-setup/dot-claude/projects/-Users-noor-bakery-shop/memory/feedback_replies_allergens_2026-10-30.md",
+          "about": "The step of asking you when a page has no allergen line comes from the same note."
+        },
+        {
+          "quote": "wholesale goes to Sam, always. just forward it.",
+          "date": "16 Nov 2026",
+          "file": "sources/user-messages.md",
+          "about": "Said in chat, never written down, after I answered a cafe's wholesale enquiry with retail prices."
+        },
+        {
+          "quote": "stop signing customer emails with cheers. just my name.",
+          "date": "16 Nov 2026",
+          "file": "sources/user-messages.md",
+          "about": "Said in chat, never written down."
+        }
+      ],
+      "points": [
+        "How it sounds: like a person at the counter, two or three sentences, signed with your name only.",
+        "Delivery: your sentence, and no day promised.",
+        "Celebration cakes: the date on the order said back to the customer.",
+        "Allergy questions: the product page's allergen line copied word for word, plus the nut kitchen sentence.",
+        "Wholesale enquiries: forwarded to Sam, not answered."
+      ],
+      "conflicts": [
+        "Not settled. 20 Oct 2026: \"never promise a delivery day\". 14 Nov 2026: \"confirm the date back to them\". Your note says you have not said how the two fit. The draft says the date back as the date on their order, does not promise the cake arrives that day, and asks you if the customer wants that promise. That is my reading; tell me in the note box if it is wrong."
+      ],
+      "yes": "I install it. The next time you ask me to go through the shop inbox, every draft follows these rules together, and wholesale enquiries go to Sam instead of getting a reply.",
+      "no": "Nothing is installed. The four notes stay as they are, and the two things you said in chat about wholesale and sign-offs stay unwritten, so they can be missed again.",
+      "pick": "Yes. Six corrections about the same job, two of them saved nowhere."
+    }
+  ]
+}
