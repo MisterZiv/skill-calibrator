@@ -136,6 +136,9 @@ server check was repeated after the redesign, and the automated tests after both
   changed after review.
 - **Plugin packaging.** `claude plugin validate` passes. It warns that there is no icon, which
   only matters for a listing in Anthropic's plugin directory.
+- **Installing from GitHub.** `claude plugin marketplace add` and `claude plugin install` were
+  run against this repository into an empty settings folder, and the plugin was listed as
+  installed and enabled. The repository was still private then, so this used the owner's access.
 
 Not tested:
 
@@ -145,7 +148,8 @@ Not tested:
   signed-in viewer on 23 November 2026 and its marks were read back.
 - **A real phone on Wi-Fi** with the local server (`--lan`), and the clipboard copy succeeding
   on a phone. Only the blocked-copy fallback was seen.
-- **Installing through `/plugin marketplace add`** from GitHub. The repository is not published.
+- **A pass started from the installed plugin.** Installing was tested (see above), but the
+  end-to-end pass was run from the skill folder, not from a plugin install.
 - **Windows and Linux.** The scripts use only Python's standard library, but were run on macOS.
 - **Reading real session transcripts at scale.** The reader was run on the sample session and
   on the structure of real ones, not on a month of real history.
