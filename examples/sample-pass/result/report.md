@@ -1,4 +1,4 @@
-# Skill improver pass 2026-11-23: what was done
+# Skill calibration pass 2026-11-23: what was done
 
 - Changed: 4 proposals applied to 2 skill files
 - Installed: 1 new skills

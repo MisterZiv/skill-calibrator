@@ -255,7 +255,7 @@ function paint() {
 
 function changed() {
   paint();
-  try { localStorage.setItem("skill-improver-" + PASS, JSON.stringify(payload())); } catch (e) {}
+  try { localStorage.setItem("skill-calibrator-" + PASS, JSON.stringify(payload())); } catch (e) {}
   if (mode === "local") { setStatus("Kept in this browser only: copy to hand it over."); return; }
   if (!mode) { dirty = true; return; }
   setStatus("Saving…");
@@ -371,7 +371,7 @@ addEventListener("resize", () => document.querySelectorAll("textarea").forEach(g
 
 function useLocal() {
   mode = "local"; ready = true;
-  try { take(JSON.parse(localStorage.getItem("skill-improver-" + PASS) || "null")); } catch (e) {}
+  try { take(JSON.parse(localStorage.getItem("skill-calibrator-" + PASS) || "null")); } catch (e) {}
   document.querySelector(".copy").classList.add("main");
   paint();
   setStatus("Kept in this browser only: copy to hand it over.");

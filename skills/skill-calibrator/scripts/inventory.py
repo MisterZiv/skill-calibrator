@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List what a skill-improver pass can draw on: the user's skills, their notes and rule files,
+"""List what a skill-calibrator pass can draw on: the user's skills, their notes and rule files,
 their recent session transcripts, and what they declined before. Reads only; changes nothing.
 
 Usage:
@@ -125,14 +125,14 @@ def main():
     ap.add_argument("--since", default=None, help="look back to this date instead (YYYY-MM-DD)")
     ap.add_argument("--project", default=".", help="project folder to check for project skills and rule files")
     ap.add_argument("--claude-dir", default=None)
-    ap.add_argument("--state-dir", default=None, help="where passes and the declined ledger live (default <claude-dir>/skill-improver)")
+    ap.add_argument("--state-dir", default=None, help="where passes and the declined ledger live (default <claude-dir>/skill-calibrator)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
 
     cdir = claude_dir(a.claude_dir)
     project = Path(a.project).expanduser().resolve()
     since = dt.date.fromisoformat(a.since) if a.since else dt.date.today() - dt.timedelta(days=a.days)
-    state = Path(a.state_dir).expanduser().resolve() if a.state_dir else cdir / "skill-improver"
+    state = Path(a.state_dir).expanduser().resolve() if a.state_dir else cdir / "skill-calibrator"
     notes, older = find_notes(cdir, since)
     result = {
         "claude_dir": str(cdir),

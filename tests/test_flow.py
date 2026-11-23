@@ -17,7 +17,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SCRIPTS = REPO / "skills" / "skill-improver" / "scripts"
+SCRIPTS = REPO / "skills" / "skill-calibrator" / "scripts"
 SAMPLE = REPO / "examples" / "sample-setup" / "dot-claude"
 MEMORY = "projects/-Users-noor-bakery-shop/memory"
 sys.path.insert(0, str(SCRIPTS))
@@ -40,10 +40,10 @@ def run(script, *args):
 
 class Flow(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp(prefix="skill-improver-test-"))
+        self.tmp = Path(tempfile.mkdtemp(prefix="skill-calibrator-test-"))
         self.c = self.tmp / "dot-claude"
         shutil.copytree(SAMPLE, self.c)
-        self.p = self.c / "skill-improver" / "passes" / "test-pass"
+        self.p = self.c / "skill-calibrator" / "passes" / "test-pass"
         (self.p / "drafts" / "customer-replies").mkdir(parents=True)
         (self.p / "drafts" / "customer-replies" / "SKILL.md").write_text(DRAFT)
         m = self.c / MEMORY
@@ -218,12 +218,12 @@ class Flow(unittest.TestCase):
         self.assertIn("1 lines added, 1 lines removed", report)
         self.assertIn("exactly the reviewed change and nothing else", report)
 
-        ledger = json.loads((self.c / "skill-improver" / "declined.json").read_text())
+        ledger = json.loads((self.c / "skill-calibrator" / "declined.json").read_text())
         self.assertEqual({d["id"] for d in ledger}, {"newsletter-opening", "new-customer-replies"})
         self.assertEqual(run("apply.py", self.p, "--claude-dir", self.c).returncode, 1)  # not twice
 
         # A later pass may not offer what was declined.
-        later = self.c / "skill-improver" / "passes" / "later"
+        later = self.c / "skill-calibrator" / "passes" / "later"
         shutil.copytree(self.p / "drafts", later / "drafts")
         again = dict(self.data, **{"pass": "later", "proposals": [dict(self.data["proposals"][1], id="opening-again"), self.data["proposals"][3]]})
         (later / "proposals.json").write_text(json.dumps(again))
@@ -267,7 +267,7 @@ class SamplePass(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
 
     def test_the_example_page_is_what_the_builder_makes(self):
-        tmp = Path(tempfile.mkdtemp(prefix="skill-improver-test-"))
+        tmp = Path(tempfile.mkdtemp(prefix="skill-calibrator-test-"))
         try:
             shutil.copytree(REPO / "examples", tmp / "examples")
             copy = tmp / "examples" / "sample-pass" / "passes" / "2026-11-23"
@@ -279,7 +279,7 @@ class SamplePass(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
     def test_replaying_the_example_marks_gives_the_example_result(self):
-        tmp = Path(tempfile.mkdtemp(prefix="skill-improver-test-"))
+        tmp = Path(tempfile.mkdtemp(prefix="skill-calibrator-test-"))
         try:
             shutil.copytree(REPO / "examples", tmp / "examples")
             copy = tmp / "examples" / "sample-pass" / "passes" / "2026-11-23"

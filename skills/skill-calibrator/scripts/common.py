@@ -1,4 +1,4 @@
-"""Shared helpers for the skill-improver scripts. Standard library only."""
+"""Shared helpers for the skill-calibrator scripts. Standard library only."""
 import json
 import os
 import re

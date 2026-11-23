@@ -1,9 +1,9 @@
 ---
-name: skill-improver
-description: Turn the corrections a person has given Claude into proposed edits to their skills, shown on one yes/no review page, and change nothing until they say yes per item. Use when the user asks to "improve my skills", "run a skill improver pass", "turn my corrections into skills", "update my skills from my feedback", or says they keep repeating the same corrections.
+name: skill-calibrator
+description: Turn the corrections a person has given Claude into proposed edits to their skills, shown on one yes/no review page, and change nothing until they say yes per item. Use when the user asks to "calibrate my skills", "run a skill calibration", "improve my skills", "turn my corrections into skills", "update my skills from my feedback", or says they keep repeating the same corrections.
 ---
 
-# Skill improver
+# Skill Calibrator
 
 People correct Claude all day. The corrections end up in memory notes, in CLAUDE.md, or nowhere,
 while the skills that do the actual jobs stay as they were written. This pass moves the
@@ -36,7 +36,7 @@ their corrections to any outside service, and do not paste long stretches of the
 ## The pass
 
 Work in a pass folder: `<state>/passes/<YYYY-MM-DD>/`, where `<state>` is the `state_dir` the
-inventory prints (`~/.claude/skill-improver` on a default setup). Scripts are in
+inventory prints (`~/.claude/skill-calibrator` on a default setup). Scripts are in
 `${CLAUDE_SKILL_DIR}/scripts` and need only Python 3.
 
 **1. Agree the scope.** Ask one thing: how far back to look (a month is a good first pass).

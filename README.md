@@ -1,4 +1,4 @@
-# Skill improver
+# Skill Calibrator
 
 A Claude Code skill that turns the corrections you have given Claude into proposed edits to your
 skills. You review them on one page, on your phone if you like, and say yes or no to each.
@@ -36,7 +36,7 @@ packaged so you can run it on your own corrections.
 
 ## What a pass looks like
 
-1. You say "run a skill improver pass". Claude asks how far back to look.
+1. You say "calibrate my skills". Claude asks how far back to look.
 2. It reads your corrections and your skills. Corrections can come from Claude Code's memory
    notes, your `CLAUDE.md` and rule files, your recent session transcripts, or any file you
    point it to.
@@ -72,18 +72,18 @@ It needs Claude Code and Python 3. There is nothing else to install.
 As a plugin, inside Claude Code:
 
 ```
-/plugin marketplace add MisterZiv/skill-improver
-/plugin install skill-improver@skill-improver
+/plugin marketplace add MisterZiv/skill-calibrator
+/plugin install skill-calibrator@skill-calibrator
 ```
 
 Or copy the skill folder into your personal skills:
 
 ```
-git clone https://github.com/MisterZiv/skill-improver
-cp -R skill-improver/skills/skill-improver ~/.claude/skills/
+git clone https://github.com/MisterZiv/skill-calibrator
+cp -R skill-calibrator/skills/skill-calibrator ~/.claude/skills/
 ```
 
-Then, in any Claude Code session, say: **run a skill improver pass**.
+Then, in any Claude Code session, say: **calibrate my skills**.
 
 ## Where your corrections have to be
 
@@ -112,10 +112,12 @@ computer.
 
 ## What was tested, and what was not
 
-Tested, on 23 November 2026, on macOS with Python 3.14:
+Tested, on 23 November 2026, on macOS with Python 3.14. The end-to-end pass was run before the
+review page was redesigned and before the project was renamed from its working name. The local
+server check was repeated after the redesign, and the automated tests after both:
 
 - **A clean end-to-end pass on the invented sample.** A fresh Claude session (Opus) was given
-  only this skill and the request "Run a skill improver pass". It read 18 notes, a `CLAUDE.md`
+  only this skill and the request to run a pass. It read 18 notes, a `CLAUDE.md`
   and one session, proposed six edits and one new skill, and left ten corrections as notes with
   reasons. The page was marked in a browser at phone width: five yes, one no with a note, one
   left blank. It applied the five, recorded the no, left the blank one alone, and every changed
@@ -138,8 +140,9 @@ Tested, on 23 November 2026, on macOS with Python 3.14:
 Not tested:
 
 - **The Claude artifact route with this version of the page.** The sample page is published as
-  a private artifact and its store answers, but no tap from a signed-in viewer has been read
-  back yet. The first pass this is based on used the same route and it worked there.
+  a private artifact and its store answers, but no tap on it from a signed-in viewer has been
+  read back yet. Another page that saves to an artifact store the same way was marked by a
+  signed-in viewer on 23 November 2026 and its marks were read back.
 - **A real phone on Wi-Fi** with the local server (`--lan`), and the clipboard copy succeeding
   on a phone. Only the blocked-copy fallback was seen.
 - **Installing through `/plugin marketplace add`** from GitHub. The repository is not published.

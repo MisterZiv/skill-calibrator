@@ -150,7 +150,7 @@ def main():
                                       "words": len(frontmatter(read_text(draft))[1].split())})
 
     # Compare every changed file on disk with its backup.
-    report = [f"# Skill improver pass {data['pass']}: what was done", ""]
+    report = [f"# Skill calibration pass {data['pass']}: what was done", ""]
     title = {p["id"]: p["title"] for p in data["proposals"]}
     if none:
         report += ['You ticked "None of these work". Nothing was changed.', ""]

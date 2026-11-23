@@ -39,7 +39,7 @@ def make_handler(pass_dir, key, ids, pass_id):
     page, marks = pass_dir / "page.html", pass_dir / "marks.json"
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "skill-improver-review"
+        server_version = "skill-calibrator-review"
 
         def log_message(self, *args):
             pass
