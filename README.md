@@ -4,7 +4,7 @@ A Claude Code skill that turns the corrections you have given Claude into propos
 skills. You review them on one page, on your phone if you like, and say yes or no to each.
 Nothing is installed or edited until you say yes to that item.
 
-![The review page on a phone: one proposal with the skill text now and proposed, where it comes from, what yes and no mean, and Yes / No buttons](docs/review-page.png)
+![The review page on a phone: the list of proposals with Yes and No marked, then one proposal with the words it comes from and the skill text now and proposed](docs/review-page.png)
 
 ## Why I made this
 
@@ -198,4 +198,4 @@ Others have worked on the same problem from different sides, and you may prefer 
 
 ## Licence
 
-To be decided before this is published.
+MIT. See [LICENSE](LICENSE).
