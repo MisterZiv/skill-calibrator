@@ -40,6 +40,7 @@
       "kind": "edit",
       "file": "../../../sample-setup/dot-claude/skills/newsletter/SKILL.md",
       "title": "Newsletter: open with the bread, not the weather",
+      "emphasis": "bread,",
       "what": "The skill tells me to open with a line about the weather or the time of year. On 28 October you said the opposite.",
       "origin": "user",
       "sources": [
@@ -67,6 +68,7 @@
       "kind": "edit",
       "file": "../../../sample-setup/dot-claude/skills/newsletter/SKILL.md",
       "title": "Newsletter: link to the shop, no prices in the email",
+      "emphasis": "no prices",
       "what": "The skill tells me to put a price next to each product. On 9 November you said the opposite.",
       "origin": "user",
       "sources": [
@@ -94,6 +96,7 @@
       "kind": "edit",
       "file": "../../../sample-setup/dot-claude/skills/newsletter/SKILL.md",
       "title": "Newsletter: short, except a recipe, which is written in full",
+      "emphasis": "recipe,",
       "what": "The skill says every issue stays under 200 words. You asked for short on 12 October, then on 3 November said 200 words is too tight when there is a recipe.",
       "origin": "user",
       "sources": [
@@ -129,6 +132,7 @@
       "kind": "edit",
       "file": "../../../sample-setup/dot-claude/skills/newsletter/SKILL.md",
       "title": "Newsletter: signed by you, not the bakery team",
+      "emphasis": "you,",
       "what": "The skill tells me to sign off from the bakery team. On 9 November you asked me to sign it from you.",
       "origin": "user",
       "sources": [
@@ -156,6 +160,7 @@
       "kind": "edit",
       "file": "../../../sample-setup/dot-claude/skills/product-photos/SKILL.md",
       "title": "Product photos: leave the board and crumbs in the frame",
+      "emphasis": "crumbs",
       "what": "The skill tells me to crop tight so the product fills the frame. On 5 November you said the opposite.",
       "origin": "user",
       "sources": [
@@ -183,6 +188,7 @@
       "kind": "edit",
       "file": "../../../sample-setup/dot-claude/skills/product-photos/SKILL.md",
       "title": "Product photos: export upright for the new shop theme",
+      "emphasis": "upright",
       "what": "The skill tells me to export square photos. Since the shop theme update the product page shows images upright (4:5), and square photos get empty bands.",
       "origin": "assistant",
       "from": "My own finding on 11 November, not a correction from you: the square photos I exported that day showed with empty bands above and below on the product page, and photos at 1200 by 1500 pixels filled the frame.",
@@ -205,6 +211,7 @@
       "skill": "customer-replies",
       "draft_path": "drafts/customer-replies/SKILL.md",
       "title": "New skill: replying to customers",
+      "emphasis": "customers",
       "what": "One place for how a reply to a customer is written. Today this is spread over four notes and two things you said in chat that were never written down.",
       "from": "Six of your corrections between 20 October and 16 November. Every rule in the draft names the note or the day it comes from.",
       "origin": "user",

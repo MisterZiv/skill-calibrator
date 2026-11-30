@@ -69,6 +69,8 @@ build the page from it, apply from it, and do not edit it after they have starte
 ```
 
 - `id`: short, lowercase, dashes. It is what their marks refer to.
+- `emphasis`: optional. One word or short phrase copied exactly from the title, set heavy on the page (in the
+  example: `"emphasis": "no prices"`). Pick the word the proposal turns on. Leave it out when no word stands out.
 - `file`: the skill file. Must be a `.md` inside a skills folder, and not a plugin's.
 - `origin`: `user` (needs at least one source) or `assistant` (your own finding; say in `from`
   what you saw and when).

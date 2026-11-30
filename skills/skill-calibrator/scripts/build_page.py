@@ -28,7 +28,7 @@ def page_data(data, pass_dir):
     out = {k: data.get(k) for k in ("pass", "title", "lede", "kept_title", "kept")}
     out["proposals"] = []
     for p in data["proposals"]:
-        q = {k: p.get(k) for k in ("id", "kind", "title", "what", "from", "origin", "parts", "points",
+        q = {k: p.get(k) for k in ("id", "kind", "title", "emphasis", "what", "from", "origin", "parts", "points",
                                    "conflicts", "yes", "no", "pick") if p.get(k) is not None}
         if p["kind"] == "edit":
             q["file_label"] = tidy(expand(p["file"], pass_dir))

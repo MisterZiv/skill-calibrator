@@ -1,11 +1,16 @@
 {
   "name": "skill-calibrator",
-  "owner": { "name": "Ziv Meiri" },
+  "owner": {
+    "name": "Ziv Meiri"
+  },
   "plugins": [
     {
       "name": "skill-calibrator",
       "source": "./",
       "description": "Turns the corrections you have given Claude into proposed edits to your skills, shown on one yes/no review page. Nothing changes until you say yes per item."
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Skill Calibrator: turns the corrections you give Claude into skill edits you approve one by one."
+  }
 }

@@ -113,8 +113,8 @@ computer.
 ## What was tested, and what was not
 
 Tested, on 23 November 2026, on macOS with Python 3.14. The end-to-end pass was run before the
-review page was redesigned and before the project was renamed from its working name. The local
-server check was repeated after the redesign, and the automated tests after both:
+review page got its present design (30 November 2026) and before the project was renamed from
+its working name. Each line below says what was repeated with the present page:
 
 - **A clean end-to-end pass on the invented sample.** A fresh Claude session (Opus) was given
   only this skill and the request to run a pass. It read 18 notes, a `CLAUDE.md`
@@ -126,28 +126,30 @@ server check was repeated after the redesign, and the automated tests after both
 - **The local review server.** Page loads, every tap saved to `marks.json`, marks reload after
   a refresh, a request without the key is refused, and marks for another pass or an unknown
   proposal are refused. It was reached at the computer's network address from the same
-  computer.
+  computer. With the present page: it loads from the server with saved marks and no script
+  errors; taps on it were not repeated there.
 - **The plain file route.** The page opens as a file, and when copying is blocked the choices
-  appear in a text box.
-- **The scripts.** 16 automated tests cover: a changed quote is caught, a false "now" text is
+  appear in a text box. With the present page: yes, no, notes, "None of these work" and the
+  list of kept notes were clicked through at phone width; the blocked copy was not repeated.
+- **The Claude artifact route.** With the present page, on 30 November 2026: the sample page,
+  published as a private artifact, was opened by its signed-in owner in a desktop browser when
+  it already held marks. An answer was changed, a note typed and a second answer given; after a
+  reload the marks were there, and the artifact's store held the same.
+- **The scripts.** 17 automated tests cover: marks loaded on a return visit can still change, a changed quote is caught, a false "now" text is
   caught, an unsourced quoted phrase is caught, a plugin's skill is refused, no page is built
   while the check fails, nothing is applied without marks, only yes items are applied, a no is
   blocked from a later pass, undo restores the originals, and an edit is skipped when the skill
   changed after review.
-- **Plugin packaging.** `claude plugin validate` passes. It warns that there is no icon, which
-  only matters for a listing in Anthropic's plugin directory.
+- **Plugin packaging.** `claude plugin validate` passes with no warnings.
 - **Installing from GitHub.** `claude plugin marketplace add` and `claude plugin install` were
   run against this repository into an empty settings folder, and the plugin was listed as
   installed and enabled. The repository was still private then, so this used the owner's access.
 
 Not tested:
 
-- **The Claude artifact route with this version of the page.** The sample page is published as
-  a private artifact and its store answers, but no tap on it from a signed-in viewer has been
-  read back yet. Another page that saves to an artifact store the same way was marked by a
-  signed-in viewer on 23 November 2026 and its marks were read back.
-- **A real phone on Wi-Fi** with the local server (`--lan`), and the clipboard copy succeeding
-  on a phone. Only the blocked-copy fallback was seen.
+- **A real phone.** Neither the artifact route nor the local server (`--lan`) was opened on
+  one with the present page, so the keyboard closing on Return and the clipboard copy
+  succeeding on a phone are untried.
 - **A pass started from the installed plugin.** Installing was tested (see above), but the
   end-to-end pass was run from the skill folder, not from a plugin install.
 - **Windows and Linux.** The scripts use only Python's standard library, but were run on macOS.
