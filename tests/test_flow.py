@@ -258,6 +258,28 @@ class Flow(unittest.TestCase):
         self.assertIn("- Prices go in a table.", f.read_text())
 
 
+class ReturnVisit(unittest.TestCase):
+    """Marks loaded from the artifact store arrive frozen. The page must still take new marks on a second visit."""
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_marks_loaded_from_a_frozen_read_can_still_change(self):
+        page = (REPO / "skills" / "skill-calibrator" / "assets" / "page.template.html").read_text(encoding="utf-8")
+        touched = re.search(r"^function touched\(\) \{.*?\}$", page, re.M).group(0)
+        take = re.search(r"^function take\(saved\) \{.*?^\}$", page, re.M | re.S).group(0)
+        script = """
+const state = { answers: {}, comments: {}, none: false, overall: "" };
+%s
+%s
+const freeze = o => { Object.values(o).forEach(v => v && typeof v === "object" && freeze(v)); return Object.freeze(o); };
+take(freeze({ answers: { one: "yes" }, comments: { one: "first visit" }, none: false, overall: "" }));
+state.answers.two = "no"; state.comments.two = "second visit"; delete state.answers.one;
+console.log(JSON.stringify(state));
+""" % (touched, take)
+        out = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(json.loads(out.stdout), {"answers": {"two": "no"}, "comments": {"one": "first visit", "two": "second visit"}, "none": False, "overall": ""})
+
+
 class SamplePass(unittest.TestCase):
     """The worked example in examples/sample-pass must stay true to the scripts."""
     PASS = REPO / "examples" / "sample-pass" / "passes" / "2026-11-23"
